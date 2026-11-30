@@ -17,7 +17,9 @@
         lblAmount: "deposit amount", lblRate: "annual rate", lblTerm: "term",
         errAmount: "Deposit amount must be between 100 and 10 000 000 000.",
         errRate: "Annual rate must be between 0 and 100%.",
-        errTerm: "Term must be a whole number of months from 1 to 120.",
+        errTerm: "Term must be a whole number of months from 1 to 600.",
+        errBig: "The result is too large to calculate reliably. Check the amount, the rate and the term.",
+        longNote: "Banks usually do not offer deposits for such a long term: the estimate assumes the rate and the tax stay the same for all these years.",
         errNum: "Check the value in the field “{f}”.",
         errDate: "Enter a valid start date or leave the field empty.",
         lblTop: "Monthly top-up", lblTax: "Tax rate", lblTaxMissing: "tax rate", lblInfl: "Expected inflation",
@@ -42,7 +44,9 @@
         lblAmount: "суму депозиту", lblRate: "річну ставку", lblTerm: "термін",
         errAmount: "Сума депозиту має бути від 100 до 10 000 000 000.",
         errRate: "Річна ставка має бути від 0 до 100%.",
-        errTerm: "Термін — ціле число місяців від 1 до 120.",
+        errTerm: "Термін — ціле число місяців від 1 до 600.",
+        errBig: "Результат завеликий, щоб порахувати його точно. Перевірте суму, ставку й термін.",
+        longNote: "На такий довгий термін банки зазвичай не пропонують депозитів: розрахунок припускає, що ставка й податок не змінюються всі ці роки.",
         errNum: "Перевірте значення в полі «{f}».",
         errDate: "Вкажіть коректну дату старту або залиште поле порожнім.",
         lblTop: "Щомісячне поповнення", lblTax: "Ставка податку", lblTaxMissing: "ставку податку", lblInfl: "Очікувана інфляція",
@@ -80,6 +84,8 @@
   const money = (n) => f0(n) + " " + T.cur[state.cur];
   const money2 = (n) => f2(n) + " " + T.cur[state.cur];
   const TAX_STD = 23;
+  const MAX_TERM = 600; // місяців (50 років), як у калькуляторі складних відсотків
+  const LONG_TERM = 120; // понад це показуємо примітку про припущення
 
   // групування тисяч під час введення: 1000000 → 1 000 000 (EN: 1,000,000); курсор лишається біля тієї самої цифри
   const GROUP_SEP = IS_EN ? "," : " ";
@@ -229,7 +235,7 @@
     const rate = num(el("rate").value);
     if (!(rate >= 0 && rate <= 100)) return { ok: false, msg: T.errRate };
     const n = num(el("term").value);
-    if (!(Number.isInteger(n) && n >= 1 && n <= 120)) return { ok: false, msg: T.errTerm };
+    if (!(Number.isInteger(n) && n >= 1 && n <= MAX_TERM)) return { ok: false, msg: T.errTerm };
     let start = new Date();
     start = new Date(start.getFullYear(), start.getMonth(), start.getDate());
     let startGiven = false;
@@ -254,6 +260,7 @@
 
     const mode = state.mode;
     const sim = simulate({ P, n, rate, top: top.v, mode, basis: state.basis, start, taxPct });
+    if (!(sim.finalAmount < 1e13 && sim.grossTotal < 1e13)) return { ok: false, msg: T.errBig };
     const sim0 = taxPct === 0 ? sim : simulate({ P, n, rate, top: top.v, mode, basis: state.basis, start, taxPct: 0 });
     // виплата щомісяця на картку без реінвестування: річна дохідність = нетто-відсотки на середній капітал; інакше IRR потоку
     const effOf = (x) => (mode === "monthly" ? (x.netTotal / x.balSum) * 1200 : (Math.pow(1 + irrMonthly(x.flows), 12) - 1) * 100);
@@ -312,6 +319,7 @@
     const slot = (W - L - Rr) / idx.length;
     const bw = Math.min(70, slot * 0.66);
     const wide = bw >= 46, many = idx.length > 8;
+    const crowded = idx.length > 12, every = Math.ceil(idx.length / 8); // щоб підписи не накладались на довгих термінах
     idx.forEach((i, k) => {
       const cx = L + slot * k + slot / 2;
       const vI = cumInv[i], vT = cumInt[i];
@@ -322,11 +330,13 @@
         if (y0 - yI > 18) svg += '<text x="' + cx.toFixed(1) + '" y="' + ((y0 + yI) / 2 + 4).toFixed(1) + '" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">' + (vI >= 1000 ? f0(vI / 1000) + (IS_EN ? "k" : " тис.") : f0(vI)) + "</text>";
         if (yI - yT > 18) svg += '<text x="' + cx.toFixed(1) + '" y="' + ((yI + yT) / 2 + 4).toFixed(1) + '" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">+' + (vT >= 1000 ? f0(vT / 1000) + (IS_EN ? "k" : " тис.") : f0(vT)) + "</text>";
       }
-      const showTop = !many || k === idx.length - 1 || k % 2 === 0;
-      if (showTop) svg += '<text x="' + cx.toFixed(1) + '" y="' + (yT - 7).toFixed(1) + '" font-size="' + (many ? 11 : 12) + '" font-weight="700" fill="#283b69" text-anchor="middle">' + (many ? compact(vI + vT) : f0(vI + vT)) + "</text>";
+      const fromEnd = idx.length - 1 - k;
+      const showTop = crowded ? fromEnd % every === 0 : !many || k === idx.length - 1 || k % 2 === 0;
+      const edge = crowded && fromEnd === 0; // останній підпис притискаємо до правого краю, щоб не обрізався
+      if (showTop) svg += '<text x="' + (edge ? W - 2 : cx).toFixed(1) + '" y="' + (yT - 7).toFixed(1) + '" font-size="' + (many ? 11 : 12) + '" font-weight="700" fill="#283b69" text-anchor="' + (edge ? "end" : "middle") + '">' + (many ? compact(vI + vT) : f0(vI + vT)) + "</text>";
       const m = i + 1;
-      const showX = idx.length <= 12 || k % 2 === 0 || k === idx.length - 1;
-      if (showX) svg += '<text x="' + cx.toFixed(1) + '" y="' + (H - B + 18) + '" font-size="11" fill="#6b7280" text-anchor="middle">' + (byMonth ? m : m % 12 === 0 ? m / 12 + (IS_EN ? " yr" : " р.") : m + (IS_EN ? " mo" : " міс")) + "</text>";
+      const showX = !crowded || fromEnd % every === 0;
+      if (showX) svg += '<text x="' + (edge ? W - 2 : cx).toFixed(1) + '" y="' + (H - B + 18) + '" font-size="11" fill="#6b7280" text-anchor="' + (edge ? "end" : "middle") + '">' + (byMonth ? m : m % 12 === 0 ? m / 12 + (IS_EN ? " yr" : " р.") : m + (IS_EN ? " mo" : " міс")) + "</text>";
     });
     svg += '<text x="' + (W - Rr) + '" y="' + (H - 4) + '" font-size="10" fill="#6b7280" text-anchor="end">' + (byMonth ? (IS_EN ? "months" : "місяці") : (IS_EN ? "end of year" : "кінець року")) + "</text></svg>";
     return svg;
@@ -373,7 +383,7 @@
       tile(T.kEff, nf(r.effNet, 2) + "%", fill(T.kEffMini, { g: nf(r.effGross, 2) })) +
       (r.real != null ? tile(T.kReal, nf(r.real, 2) + "%", fill(T.kRealMini, { i: nf(r.infl, 1) }), "dep__kpi--wide") : "") +
       (r.mode === "monthly" ? tile(T.kPaid, money(r.paidOut), T.kPaidMini) : "");
-    box.innerHTML = '<div class="dep__kpis">' + tiles + "</div>" + '<div class="dep__sub">' + T.chartTitle + "</div>" + '<div class="dep__chartScroll">' + chart(r) + "</div>" + '<div class="dep__note">' + T.modelNote + "</div>";
+    box.innerHTML = '<div class="dep__kpis">' + tiles + "</div>" + '<div class="dep__sub">' + T.chartTitle + "</div>" + '<div class="dep__chartScroll">' + chart(r) + "</div>" + '<div class="dep__note">' + T.modelNote + (r.n > LONG_TERM ? " " + T.longNote : "") + "</div>";
     sch.hidden = false;
     el("schedBody").innerHTML = scheduleHtml(r);
   }

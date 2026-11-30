@@ -1230,3 +1230,23 @@
 .dep__chips .dep__chip:hover svg { transform: rotate(-8deg) scale(1.1); }
 @media (prefers-reduced-motion: reduce) { .dep__chips .dep__chip::after, .dep__chips .dep__chip svg { transition: none; } }
 /* <<< анімація плиток режимів */
+
+/* швидкий вибір терміну стоїть під полем «Термін», у його колонці */
+.dep__field .dep__qrow--term {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.dep__field .dep__qrow--term .dep__qchip {
+    min-width: 0;
+    padding: 0;
+}
+
+/* вузькі екрани: три в ряд */
+@media (max-width: 760px) {
+    .dep__field .dep__qrow--term {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
