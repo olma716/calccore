@@ -84,7 +84,7 @@
     <!-- CSS -->
     <link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/style.css?v=20261119in2" />
+    <link rel="stylesheet" href="/css/style.css?v=20261130s25" />
     <link rel="stylesheet" href="/css/calculator.css?v=20261119sb1" />
 </head>
 
@@ -93,7 +93,7 @@
 <div id="header"></div>
 
     <main class="container">
-        <h1 class="tools-title">Онлайн калькулятори для точних розрахунків</h1>
+        <h1 class="hero-title"><span class="hero-title__a">Онлайн калькулятор</span></h1>
 
         <div class="ccalc home-calc" id="ccalc">
             <div class="ccalc__card">
@@ -139,7 +139,21 @@
             Понад 90 калькуляторів: авто, фінанси, будівництво, освіта, спорт, кухня та інше — безкоштовно, без
             реєстрації.
         </p>
+
+        <div class="home-search" id="homeSearchBox">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input type="search" id="homeSearch" placeholder="Знайти калькулятор: пальне, кредит, цегла…" aria-label="Пошук калькулятора" autocomplete="off" enterkeyhint="search" />
+            <span class="home-search__count" id="homeSearchCount" aria-live="polite"></span>
+            <button type="button" class="home-search__clear" id="homeSearchClear" aria-label="Очистити пошук" hidden>&times;</button>
+        </div>
+
+        <div class="home-results" id="homeResults" hidden>
+            <div class="hub-grid" id="homeResultsGrid"></div>
+            <div class="home-results__empty" id="homeResultsEmpty" hidden></div>
+        </div>
+
         <div class="divider-dot"></div>
+
 
         <h2 class="section-subtitle">Авто</h2>
         <div class="hub-grid" id="hubGrid">
@@ -242,9 +256,6 @@
             
         </div>
 
-        <div class="hub-empty" id="hubEmpty" style="display:none;">
-            Нічого не знайдено. Спробуй інший запит.
-        </div>
 
         <div class="divider-bar"></div>
 
@@ -1070,7 +1081,7 @@
                 мовами. Кожен інструмент містить детальні пояснення, формули та відповіді на часті запитання,
                 щоб не просто отримати число, а й зрозуміти, як воно розраховане.
             </p>
-            <p class="seo-note">Скористайся пошуком у верхньому меню, щоб миттєво знайти потрібний калькулятор.</p>
+            <p class="seo-note">Скористайся пошуком угорі сторінки, щоб миттєво знайти потрібний калькулятор.</p>
         </section>
     </main>
 
@@ -1095,78 +1106,8 @@
         </div>
     </footer>
 
-    <script>
-        // 3) Search filter for cards (header search)
-        document.addEventListener('headerReady', () => {
-            const search = document.getElementById('hubSearch');
-            const cards = Array.from(document.querySelectorAll('.hub-card'));
-            const empty = document.getElementById('hubEmpty');
-
-          function apply() {
-                const q = (search?.value || '').trim().toLowerCase();
-                const queryWords = q.split(/\s+/).filter(Boolean);
-                let shown = 0;
-
-                cards.forEach(card => {
-                    const title = (card.getAttribute('data-title') || '').toLowerCase();
-                    const text = (card.innerText || '').toLowerCase();
-                    const combined = title + ' ' + text;
-
-                    let show = true;
-                    if (queryWords.length) {
-                        show = queryWords.every(word => {
-                            if (combined.includes(word)) return true;
-                            if (word.length > 4) {
-                                const stem = word.slice(0, word.length - 2);
-                                if (combined.includes(stem)) return true;
-                            }
-                            return false;
-                        });
-                    }
-
-                    card.style.display = show ? '' : 'none';
-                    if (show) shown++;
-                });
-
-                // Під час пошуку ховаємо секції без результатів (разом із заголовком) і розділювачі,
-                // щоб знайдене не доводилось шукати прокруткою десь далеко внизу
-                const searching = queryWords.length > 0;
-                document.querySelectorAll('.hub-grid').forEach(grid => {
-                    const hasVisible = Array.from(grid.querySelectorAll('.hub-card')).some(c => c.style.display !== 'none');
-                    const hide = searching && !hasVisible;
-                    grid.style.display = hide ? 'none' : '';
-                    const heading = grid.previousElementSibling;
-                    if (heading && (heading.classList.contains('section-subtitle') || heading.classList.contains('hub-groupTitle'))) heading.style.display = hide ? 'none' : '';
-                });
-                // розділ із підгрупами (Освіта): заголовок розділу ховаємо, коли немає жодної видимої підгрупи
-                document.querySelectorAll('.section-subtitle').forEach(h2 => {
-                    const first = h2.nextElementSibling;
-                    if (!first || !first.classList.contains('hub-groupTitle')) return;
-                    let any = false;
-                    for (let n = first; n && !n.classList.contains('divider-bar') && !n.classList.contains('section-subtitle'); n = n.nextElementSibling) {
-                        if (n.classList.contains('hub-grid') && n.style.display !== 'none') any = true;
-                    }
-                    h2.style.display = searching && !any ? 'none' : '';
-                });
-                document.querySelectorAll('.divider').forEach(d => { d.style.display = searching ? 'none' : ''; });
-
-                if (empty) empty.style.display = shown ? 'none' : '';
-            }
-
-            if (search) search.addEventListener('input', apply);
-
-            const params = new URLSearchParams(location.search);
-            const qParam = params.get('q');
-            if (qParam && search) {
-                search.value = qParam;
-                document.getElementById('headerSearchBox')?.classList.add('is-open');
-            }
-
-            apply();
-        });
-    </script>
     <script src="/js/calculator.js?v=20261118cj1" defer></script>
-    <script src="/js/layout.js"></script>
+    <script src="/js/layout.js?v=20261130s3"></script>
 </body>
 
 </html>

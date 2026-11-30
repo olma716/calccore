@@ -254,15 +254,13 @@ function initHeaderSearch() {
     }
   });
 
-  // On non-home pages (no .hub-card present), redirect search to homepage
-  if (input && !document.querySelector('.hub-card')) {
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' && input.value.trim()) {
-        const isEn = location.pathname.startsWith('/en/');
-        const target = isEn ? '/en/index' : '/index';
-        window.location.href = `${target}?q=${encodeURIComponent(input.value.trim())}`;
-      }
-    });
+  // Підказки й результати пошуку живуть в окремому файлі (js/site-search.js, індекс у /search-index-*.json)
+  if (!window.__siteSearchLoaded) {
+    window.__siteSearchLoaded = true;
+    const s = document.createElement('script');
+    s.src = '/js/site-search.js?v=20261130s3';
+    s.defer = true;
+    document.head.appendChild(s);
   }
 }
 
