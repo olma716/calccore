@@ -286,6 +286,42 @@ function initHeaderSearch() {
   document.head.appendChild(script);
 })();
 
+/* ================= смуга вікна встановленого застосунку (Window Controls Overlay) ================= */
+
+(function initWindowBar() {
+  const wco = navigator.windowControlsOverlay;
+  if (!wco) return;
+  const BAR_COLOR = '#f5f6f9'; // той самий, що фон .wco-bar: ним система фарбує місце під кнопками вікна
+  let bar = null, previous = null;
+
+  const sync = () => {
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (wco.visible) {
+      if (!bar) {
+        bar = document.createElement('div');
+        bar.className = 'wco-bar';
+        bar.setAttribute('aria-hidden', 'true');
+        bar.innerHTML = '<img src="/assets/favicon-32x32.png" alt=""><span>CalcCore</span>';
+        document.body.appendChild(bar);
+      }
+      if (!meta) {
+        meta = document.createElement('meta');
+        meta.name = 'theme-color';
+        document.head.appendChild(meta);
+      }
+      if (previous === null) previous = meta.content || '#283b69';
+      meta.content = BAR_COLOR;
+    } else if (meta && previous !== null) {
+      meta.content = previous;
+      previous = null;
+    }
+  };
+
+  wco.addEventListener('geometrychange', sync);
+  if (document.body) sync();
+  else document.addEventListener('DOMContentLoaded', sync);
+})();
+
 /* ================= LOAD PARTIALS ================= */
 
 document.addEventListener("DOMContentLoaded", async () => {
