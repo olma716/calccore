@@ -1,19 +1,15 @@
-/* pw-calc.js — генератор паролів, парольних фраз, PIN, логінів і ніків та перевірка пароля; залежить від km-data.js, pw-words.js, pw-data.js, pw-names.js. Пароль живе лише в пам'яті сторінки: не потрапляє в посилання, сховище й аналітику */
+/* pw-calc.js — генератор паролів, парольних фраз, PIN і перевірка пароля (логіни й ніки — окремо, у names-calc.js); залежить від km-data.js, pw-words.js, pw-data.js. Пароль живе лише в пам'яті сторінки: не потрапляє в посилання, сховище й аналітику */
 PhysCalc.start(({ L }) => {
-  const P = window.Pw, N = window.PwNames, UI = window.PhysUI, IS_EN = L(false, true);
+  const P = window.Pw, UI = window.PhysUI, IS_EN = L(false, true);
   const DEF = {
     gen: { len: "16", lower: true, upper: true, digits: true, syms: true, symset: "all", noAmbig: false, each: true, exclude: "", count: "1" },
     ph: { words: "6", sep: "dash", cap: false, num: false, count: "1" },
-    pin: { len: "4", filter: true, count: "1" },
-    lg: { name: "", words: "2", sep: "_", digits: "2", max: "20", count: "6", lang: "en" },
-    nk: { lang: IS_EN ? "en" : "uk", script: "cyr", theme: "all", struct: "an", style: "camel", digits: "0", max: "20", count: "8" }
+    pin: { len: "4", filter: true, count: "1" }
   };
   const F = {
     gen: [["pgLen", "len"], ["pgSet", "symset"], ["pgEx", "exclude"], ["pgCnt", "count"]],
     ph: [["ppWords", "words"], ["ppSep", "sep"], ["ppCnt", "count"]],
-    pin: [["pnLen", "len"], ["pnCnt", "count"]],
-    lg: [["plName", "name"], ["plWords", "words"], ["plSep", "sep"], ["plDig", "digits"], ["plMax", "max"], ["plCnt", "count"]].concat(IS_EN ? [] : [["plLang", "lang"]]),
-    nk: [["pkTheme", "theme"], ["pkStruct", "struct"], ["pkStyle", "style"], ["pkDig", "digits"], ["pkMax", "max"], ["pkCnt", "count"]].concat(IS_EN ? [] : [["pkLang", "lang"], ["pkScript", "script"]])
+    pin: [["pnLen", "len"], ["pnCnt", "count"]]
   };
   const S = { hide: false, list: [] };
   Object.keys(DEF).forEach((k) => { S[k] = Object.assign({}, DEF[k]); });
@@ -212,71 +208,5 @@ PhysCalc.start(({ L }) => {
     share() {}, apply() {}
   };
 
-  // ====================== логіни ======================
-  const DIG_OPTS = [["0", L("Без цифр", "No digits")], ["2", L("2 цифри", "2 digits")], ["3", L("3 цифри", "3 digits")], ["4", L("4 цифри", "4 digits")]];
-  const NAME_ERR = { name: L("У полі імені немає літер чи цифр.", "The name field has no letters or digits."), maxlen: L("Жоден варіант не вкладається у максимальну довжину: збільште її або зменште кількість слів чи цифр.", "No option fits the maximum length: raise it or reduce the words or digits.") };
-  const lg = {
-    key: "lg", type: "custom", req: () => [], nameUk: "Логіни", nameEn: "Usernames",
-    build(body, x, h) {
-      const { el } = h;
-      body.innerHTML = '<div class="ph__vars">' + fld("plName", L("Ім'я та прізвище (необов'язково)", "First and last name (optional)"), inp("plName", L("Олег Махновець", "Oleh Makhnovets"), 60, "text"), true) +
-        fld("plWords", L("Слів у логіні", "Words in the username"), sel("plWords", [["1", L("Одне слово", "One word")], ["2", L("Два слова", "Two words")], ["3", L("Три слова", "Three words")]])) + fld("plSep", L("Роздільник", "Separator"), sel("plSep", [["", L("Без роздільника", "No separator")], [".", L("Крапка (.)", "Period (.)")], ["_", L("Підкреслення (_)", "Underscore (_)")], ["-", L("Дефіс (-)", "Hyphen (-)")]])) +
-        fld("plDig", L("Цифри в кінці", "Digits at the end"), sel("plDig", DIG_OPTS)) + fld("plMax", L("Макс. довжина (6–32)", "Max length (6–32)"), inp("plMax", "20", 2)) + fld("plCnt", L("Скільки варіантів (1–20)", "How many (1–20)"), inp("plCnt", "6", 2)) +
-        (IS_EN ? "" : fld("plLang", L("Слова для логіна", "Words for the username"), sel("plLang", [["en", L("Англійські слова", "English words")], ["uk", L("Українські слова латиницею", "Ukrainian words in Latin letters")]]), true)) + "</div>" +
-        hint(L("Якщо ввести ім'я, логіни складаються з нього: oleh.makhnovets, o.makhnovets, makhnovets_oleh. Кирилиця транслітерується за правилами КМУ 2010. Без імені логіни складаються з випадкових слів, наприклад quiet_river42. Ім'я нікуди не надсилається.", "If you enter a name, the usernames are built from it: oleh.makhnovets, o.makhnovets, makhnovets_oleh. Without a name they are made of random words, for example quiet_river42. The name is not sent anywhere."));
-      paint("lg", el, body); wire("lg", body, h, F.lg.map((f) => f[0])); resultHandlers(h);
-    },
-    calc(h) {
-      const { el, esc } = h; readS("lg", el); const s = S.lg;
-      const mx = num(s.max, 6, 32); if (mx === null) return { ok: false, msg: L("Максимальна довжина: від 6 до 32.", "Maximum length: from 6 to 32.") };
-      const cnt = num(s.count, 1, 20); if (cnt === null) return { ok: false, msg: L("Кількість варіантів: від 1 до 20.", "Number of options: from 1 to 20.") };
-      const r = N.logins({ lang: IS_EN ? "en" : s.lang, theme: "all", words: Number(s.words), sep: s.sep, digits: Number(s.digits), max: mx, count: cnt, name: s.name });
-      if (r.err) return { ok: false, msg: NAME_ERR[r.err] };
-      S.list = r.list; const lens = r.list.map((x) => x.length), byName = !!s.name.trim();
-      const steps = [
-        { t: L("Як складено", "How it is built"), l: [byName ? L("з ім'я та прізвища: повне ім'я, ініціал і прізвище, прізвище й ім'я у вибраному роздільнику", "from the first and last name: full name, initial and surname, surname and name with the chosen separator") : L("з випадкових слів (", "from random words (") + s.words + L(")", ")") + (Number(s.digits) ? " + " + s.digits + L(" випадкові цифри", " random digits") : "")] },
-        { t: L("Кількість варіантів", "Number of options"), l: ["≈ " + P.fmtCount(r.space)], note: r.short ? L("Різних варіантів за такими умовами менше, ніж ви просили: додайте цифри чи слова.", "There are fewer distinct options with these settings than you asked for: add digits or words.") : "" },
-        { t: L("Випадковість", "Randomness"), l: [L("Слова й цифри обираються через crypto.getRandomValues без зсуву за модулем.", "Words and digits are picked with crypto.getRandomValues without modulo bias.")] }
-      ];
-      return { ok: true, expr: (byName ? L("з імені", "from a name") : L("з випадкових слів", "from random words")) + " · " + L("макс. довжина ", "max length ") + mx, head: [L("логінів", "usernames"), String(r.list.length)], headSub: L("можливих варіантів: ≈ ", "possible options: ≈ ") + P.fmtCount(r.space), subRaw: true, afterHead: rowsHtml(esc, r.list, false), tiles: [{ k: L("Довжина", "Length"), v: Math.min(...lens) === Math.max(...lens) ? String(lens[0]) : Math.min(...lens) + "–" + Math.max(...lens) }, { k: L("Варіантів", "Options"), v: "≈ " + P.fmtCount(r.space) }], extraHtml: box(esc, L("Логін — не секрет, але й не пароль: не вставляйте в нього пароль чи особисті дані, яких не хочете показувати. Перевірте, чи логін вільний і чи сервіс дозволяє крапки, підкреслення й дефіси та яка в нього довжина.", "A username is not a secret but not a password either: do not put a password or private data in it. Check whether the username is free and whether the service allows periods, underscores and hyphens and what length it accepts.")), steps, note: "", copyText: r.list.join("\n"), resText: "" };
-    },
-    reset(h) { S.lg = Object.assign({}, DEF.lg); paint("lg", h.el, bodyOf(h, "plName")); },
-    fill(h) { S.lg = Object.assign({}, DEF.lg, { name: L("Олег Махновець", "Oleh Makhnovets"), sep: ".", digits: "0" }); paint("lg", h.el, bodyOf(h, "plName")); },
-    share() {}, apply() {}
-  };
-
-  // ====================== ніки ======================
-  const nk = {
-    key: "nk", type: "custom", req: () => [], nameUk: "Ніки", nameEn: "Nicknames",
-    build(body, x, h) {
-      const { el } = h;
-      body.innerHTML = '<div class="ph__vars">' + (IS_EN ? "" : fld("pkLang", L("Мова слів", "Words"), sel("pkLang", [["uk", "Українські слова"], ["en", "English words"]])) + fld("pkScript", L("Письмо", "Script"), sel("pkScript", [["cyr", "Кирилицею"], ["lat", "Латиницею"]]))) +
-        fld("pkTheme", L("Тема", "Theme"), sel("pkTheme", [["all", L("Усі теми", "All themes")], ["animals", L("Тварини", "Animals")], ["nature", L("Природа", "Nature")], ["space", L("Космос", "Space")], ["fantasy", L("Фентезі й міфи", "Fantasy and myths")], ["history", L("Історія", "History")], ["tech", L("Технології", "Technology")]])) +
-        fld("pkStruct", L("З чого складається", "Structure"), sel("pkStruct", [["an", L("Прикметник + іменник", "Adjective + noun")], ["n", L("Лише іменник", "Noun only")], ["nn", L("Два іменники", "Two nouns")]])) +
-        fld("pkStyle", L("Вигляд", "Style"), sel("pkStyle", [["camel", L("З великих літер разом", "CamelCase together")], ["spaced", L("З пробілами", "With spaces")], ["snake", "snake_case"], ["lower", L("Малими літерами разом", "lowercase together")]])) +
-        fld("pkDig", L("Цифри в кінці", "Digits at the end"), sel("pkDig", DIG_OPTS)) + fld("pkMax", L("Макс. довжина (8–30)", "Max length (8–30)"), inp("pkMax", "20", 2)) + fld("pkCnt", L("Скільки варіантів (1–20)", "How many (1–20)"), inp("pkCnt", "8", 2)) + "</div>" +
-        hint(L("Нік складається зі слів із наших списків: у прикметника й іменника збігається рід (Швидкий Лис, Тиха Сова). Для латиниці українські слова транслітеруються за правилами КМУ 2010.", "A nickname is made of words from our lists, for example SwiftFox or silent_owl."));
-      paint("nk", el, body); wire("nk", body, h, F.nk.map((f) => f[0])); resultHandlers(h);
-      const sync = () => { if (!IS_EN && el("pkScriptW")) el("pkScriptW").style.display = el("pkLang").value === "uk" ? "" : "none"; };
-      sync(); if (!IS_EN) el("pkLang").addEventListener("change", sync);
-    },
-    calc(h) {
-      const { el, esc } = h; readS("nk", el); const s = S.nk;
-      const mx = num(s.max, 8, 30); if (mx === null) return { ok: false, msg: L("Максимальна довжина: від 8 до 30.", "Maximum length: from 8 to 30.") };
-      const cnt = num(s.count, 1, 20); if (cnt === null) return { ok: false, msg: L("Кількість варіантів: від 1 до 20.", "Number of options: from 1 to 20.") };
-      const lang = IS_EN ? "en" : s.lang, r = N.nicks({ lang, script: s.script, theme: s.theme, struct: s.struct, style: s.style, digits: Number(s.digits), max: mx, count: cnt });
-      if (r.err) return { ok: false, msg: NAME_ERR.maxlen };
-      S.list = r.list; const lens = r.list.map((x) => x.length);
-      const steps = [
-        { t: L("Слова", "Words"), l: [L("Слова беруться з власних списків: ", "Words come from our own lists: ") + (lang === "uk" ? N.UA_ADJ.length + " " + L("прикметників і 20 іменників у кожній темі", "adjectives and 20 nouns in each theme") : N.EN_ADJ.length + L(" прикметників і 20 іменників у кожній темі", " adjectives and 20 nouns in each theme"))], note: lang === "uk" ? L("Прикметник узгоджується з родом іменника.", "") : "" },
-        { t: L("Кількість варіантів", "Number of options"), l: ["≈ " + P.fmtCount(r.space)], note: r.short ? L("Різних варіантів за такими умовами менше, ніж ви просили: послабте довжину чи додайте цифри.", "There are fewer distinct options with these settings than you asked for: relax the length or add digits.") : "" },
-        { t: L("Випадковість", "Randomness"), l: [L("Слова й цифри обираються через crypto.getRandomValues без зсуву за модулем.", "Words and digits are picked with crypto.getRandomValues without modulo bias.")] }
-      ];
-      return { ok: true, expr: L("макс. довжина ", "max length ") + mx, head: [L("ніків", "nicknames"), String(r.list.length)], headSub: L("можливих варіантів: ≈ ", "possible options: ≈ ") + P.fmtCount(r.space), subRaw: true, afterHead: rowsHtml(esc, r.list, false), tiles: [{ k: L("Довжина", "Length"), v: Math.min(...lens) === Math.max(...lens) ? String(lens[0]) : Math.min(...lens) + "–" + Math.max(...lens) }, { k: L("Варіантів", "Options"), v: "≈ " + P.fmtCount(r.space) }], extraHtml: box(esc, L("Нік — це псевдонім для ігор, форумів і соцмереж. Подібний нік може бути зайнятий: перевірте його на потрібному сервісі й не вказуйте в ніку особисті дані.", "A nickname is an alias for games, forums and social networks. A similar one may be taken: check it on the service you need and do not put personal data in it.")), steps, note: "", copyText: r.list.join("\n"), resText: "" };
-    },
-    reset(h) { S.nk = Object.assign({}, DEF.nk); paint("nk", h.el, bodyOf(h, "pkTheme")); },
-    fill(h) { S.nk = Object.assign({}, DEF.nk, { theme: "animals" }); paint("nk", h.el, bodyOf(h, "pkTheme")); },
-    share() {}, apply() {}
-  };
-  return { modes: [gen, ph, pin, chk, lg, nk], exactNote: false, noShare: true, autoStart: true, onReset() { Object.keys(DEF).forEach((k) => { S[k] = Object.assign({}, DEF[k]); }); S.hide = false; S.list = []; const rb = document.getElementById("result"); if (rb) rb.classList.remove("pw--hide"); } };
+  return { modes: [gen, ph, pin, chk], exactNote: false, noShare: true, autoStart: true, onReset() { Object.keys(DEF).forEach((k) => { S[k] = Object.assign({}, DEF[k]); }); S.hide = false; S.list = []; const rb = document.getElementById("result"); if (rb) rb.classList.remove("pw--hide"); } };
 });

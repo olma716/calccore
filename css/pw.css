@@ -12,7 +12,7 @@
 .pw__row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 12px; border: 1.5px solid #cfd9ee; border-radius: 12px; background: #f6f8fd; }
 .pw__val, .pw__nm { flex: 1 1 200px; min-width: 0; padding: 0; background: none; color: #1f2f55; font-size: 16px; font-weight: 700; word-break: break-all; overflow-wrap: anywhere; }
 .pw__val { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: .02em; user-select: all; }
-.pw__nm { font-family: inherit; }
+.pw__nm { flex-basis: 120px; font-family: inherit; }
 .pw__val i { font-style: normal; }
 .pw__d { color: #1d5fd1; }
 .pw__s { color: #c0392b; }
@@ -26,3 +26,17 @@
 .pw__range { flex: 1 1 auto; min-width: 0; width: 100%; accent-color: #283b69; }
 .pw__pwWrap { display: flex; gap: 8px; align-items: center; }
 .pw__pwWrap .ph__input { flex: 1 1 auto; min-width: 0; }
+/* генератор ніків: переклади під ніком, клацання копіює */
+.pw__trs { flex: 1 1 100%; display: flex; flex-wrap: wrap; gap: 6px; margin-top: -2px; }
+.pw__tr { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 4px 10px 4px 4px; border: 1px solid #d6dff1; border-radius: 999px; background: #fff; color: #33446b; font: inherit; font-size: 13.5px; line-height: 1.3; cursor: pointer; transition: border-color .15s, background-color .15s; }
+.pw__tr span { min-width: 0; overflow-wrap: anywhere; text-align: left; }
+.pw__tr b { flex: 0 0 auto; min-width: 26px; padding: 2px 6px; border-radius: 999px; background: linear-gradient(135deg, #41537f, #5a6ea1); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-align: center; }
+.pw__tr:hover { border-color: #8ea0c8; background: #f1f4fb; }
+.pw__tr:focus-visible { outline: 2px solid #283b69; outline-offset: 2px; }
+.pw__tr.pw__ok b { background: #14804a; }
+/* прапорці мов біля перекладів; під час копіювання замість прапорця — галочка */
+.pw__tr { padding-left: 6px; }
+.pw__tr b.pw__flag { display: inline-flex; align-items: center; justify-content: center; width: 24px; min-width: 24px; height: 16px; padding: 0; border-radius: 3px; overflow: hidden; background: none; box-shadow: 0 0 0 1px rgba(31, 47, 85, .18); }
+.pw__flag svg { display: block; width: 100%; height: 100%; }
+.pw__tr b.pw__flag--st { background: #283b69; color: #fff; font-size: 11px; box-shadow: none; }
+.pw__tr.pw__ok b.pw__flag--st { background: #14804a; }

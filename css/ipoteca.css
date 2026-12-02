@@ -1222,3 +1222,23 @@
 .ipt__chips .ipt__chip:hover svg { transform: rotate(-8deg) scale(1.1); }
 @media (prefers-reduced-motion: reduce) { .ipt__chips .ipt__chip::after, .ipt__chips .ipt__chip svg { transition: none; } }
 /* <<< анімація плиток режимів */
+
+/* швидкий вибір терміну стоїть під полем «Термін», у його колонці */
+.ipt__field .ipt__qrow--term {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.ipt__field .ipt__qrow--term .ipt__qchip {
+    min-width: 0;
+    padding: 0;
+}
+
+/* вузькі екрани: три в ряд */
+@media (max-width: 760px) {
+    .ipt__field .ipt__qrow--term {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
