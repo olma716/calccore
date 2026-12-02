@@ -2124,6 +2124,28 @@ main,
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0' /%3E%3Cpath d='M18 19m-2 0a2 2 0 1 0 4 0a2 2 0 1 0 -4 0' /%3E%3Cpath d='M2 5h2.5l1.632 4.897a6 6 0 0 0 5.693 4.103h2.675a5.5 5.5 0 0 0 0 -11h-.5v6' /%3E%3Cpath d='M6 9h14' /%3E%3Cpath d='M9 17l1 -3' /%3E%3Cpath d='M16 14l1 3' /%3E%3C/svg%3E");
     }
 
+    /* «Конвертери» — широка кнопка під плитками (тема збирає конвертери з інших розділів) */
+    .site-header .main-menu > li[data-ico="converters"] > a {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        justify-content: center;
+        min-height: 48px;
+        padding: 10px 14px 10px 56px;
+        font-size: 14px;
+    }
+
+    .site-header .main-menu > li[data-ico="converters"] > a::before,
+    .site-header .main-menu > li[data-ico="converters"] > a::after {
+        top: 50%;
+        left: 12px;
+        margin: -18px 0 0;
+    }
+
+    .site-header .main-menu > li[data-ico="converters"] > a::after {
+        -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10h14l-4 -4' /%3E%3Cpath d='M17 14h-14l4 4' /%3E%3C/svg%3E");
+        mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 10h14l-4 -4' /%3E%3Cpath d='M17 14h-14l4 4' /%3E%3C/svg%3E");
+    }
+
     .site-header .main-menu > li[data-ico="misc"] > a::after {
         -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0' /%3E%3Cpath d='M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0' /%3E%3Cpath d='M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0' /%3E%3C/svg%3E");
         mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0' /%3E%3Cpath d='M12 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0' /%3E%3Cpath d='M19 12m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0' /%3E%3C/svg%3E");
@@ -2614,13 +2636,13 @@ body.home > .site-footer {
     flex-shrink: 0;
 }
 
-/* меню на головній (ПК): великі літери, менший шрифт, лінія знизу з блиском при наведенні */
+/* меню на всіх сторінках (ПК): великі літери, менший шрифт, лінія знизу з блиском при наведенні */
 @media (min-width: 901px) {
-    body.home .main-menu {
+    body .site-header .main-menu {
         gap: 4px;
     }
 
-    body.home .main-menu > li > a {
+    body .site-header .main-menu > li > a {
         position: relative;
         padding: 8px 11px;
         border-radius: 0;
@@ -2633,7 +2655,7 @@ body.home > .site-footer {
     }
 
     /* лінія: росте від центру, а по ній пробігає відблиск */
-    body.home .main-menu > li > a::after {
+    body .site-header .main-menu > li > a::after {
         content: "" !important;
         position: absolute;
         left: 11px;
@@ -2651,28 +2673,27 @@ body.home > .site-footer {
         transition: transform .3s ease;
     }
 
-    body.home .main-menu > li > a:not(.is-active):hover,
-    body.home .main-menu > li.has-submenu:hover > a:not(.is-active),
-    body.home .main-menu > li > a:hover,
-    body.home .main-menu > li:focus-within > a,
-    body.home .main-menu > li > a:focus-visible,
-    body.home .main-menu > li > a.is-active {
+    body .site-header .main-menu > li > a:not(.is-active):hover,
+    body .site-header .main-menu > li.has-submenu:hover > a:not(.is-active),
+    body .site-header .main-menu > li > a:hover,
+    body .site-header .main-menu > li:focus-within > a,
+    body .site-header .main-menu > li > a:focus-visible,
+    body .site-header .main-menu > li > a.is-active {
         color: #fff;
         transform: none;
         background: transparent;
     }
 
-    body.home .main-menu > li > a:hover::after,
-    body.home .main-menu > li:hover > a::after,
-    body.home .main-menu > li:focus-within > a::after,
-    body.home .main-menu > li > a:focus-visible::after {
+    body .site-header .main-menu > li > a:hover::after,
+    body .site-header .main-menu > li:hover > a::after,
+    body .site-header .main-menu > li:focus-within > a::after,
+    body .site-header .main-menu > li > a:focus-visible::after {
         transform: scaleX(1);
         animation: menu-line-shine .9s ease .12s 1 both;
     }
 
-    /* поточна сторінка: постійна лінія (на головній це «Головна») */
-    body.home .main-menu > li:first-child > a::after,
-    body.home .main-menu > li > a.is-active::after {
+    /* поточна сторінка: постійна лінія */
+    body .site-header .main-menu > li > a.is-active::after {
         transform: scaleX(1);
     }
 }
@@ -2683,14 +2704,14 @@ body.home > .site-footer {
 }
 
 @media (min-width: 901px) and (prefers-reduced-motion: reduce) {
-    body.home .main-menu > li > a::after {
+    body .site-header .main-menu > li > a::after {
         transition: none;
     }
 
-    body.home .main-menu > li > a:hover::after,
-    body.home .main-menu > li:hover > a::after,
-    body.home .main-menu > li:focus-within > a::after,
-    body.home .main-menu > li > a:focus-visible::after {
+    body .site-header .main-menu > li > a:hover::after,
+    body .site-header .main-menu > li:hover > a::after,
+    body .site-header .main-menu > li:focus-within > a::after,
+    body .site-header .main-menu > li > a:focus-visible::after {
         animation: none;
     }
 }
@@ -2846,5 +2867,106 @@ body.home > .site-footer {
 
     .site-header {
         top: calc(var(--wco-h) - var(--hdr-top-h, 64px));
+    }
+}
+
+/* menu-compact-1179: ПК 901–1179 px — 10 розділів мають уміститись в один рядок, тому менші відступи й шрифт */
+@media (min-width: 901px) and (max-width: 1179px) {
+    .site-header .main-menu {
+        gap: 2px;
+    }
+
+    .site-header .main-menu > li > a {
+        padding-left: 6px;
+        padding-right: 6px;
+        font-size: 12px;
+    }
+
+    body .site-header .main-menu {
+        gap: 0;
+    }
+
+    body .site-header .main-menu > li > a {
+        padding-left: 6px;
+        padding-right: 6px;
+        letter-spacing: .02em;
+    }
+
+    body .site-header .main-menu > li > a::after {
+        left: 6px;
+        right: 6px;
+    }
+}
+
+/* menu-compact-999: найвужчі ПК — ще трохи щільніше (англійські підписи на головній довші) */
+@media (min-width: 901px) and (max-width: 999px) {
+    .site-header .main-menu > li > a,
+    body .site-header .main-menu > li > a {
+        padding-left: 5px;
+        padding-right: 5px;
+        letter-spacing: 0;
+    }
+
+    body .site-header .main-menu > li > a::after {
+        left: 5px;
+        right: 5px;
+    }
+}
+
+/* menu-compact-wide: від 1180 px праворуч стоїть поле пошуку, тож 10 розділам потрібен запас ширини */
+@media (min-width: 1180px) {
+    .site-header .main-menu {
+        gap: 5px;
+    }
+
+    .site-header .main-menu > li > a,
+    body .site-header .main-menu > li > a {
+        padding-left: 7px;
+        padding-right: 7px;
+        letter-spacing: .04em;
+    }
+
+    body .site-header .main-menu > li > a::after {
+        left: 7px;
+        right: 7px;
+    }
+
+    body .site-header .main-menu {
+        gap: 2px;
+    }
+}
+
+/* menu-home-icon: «Головна» на ПК — іконка будиночка першим пунктом (від 1180 px, де є місце); на телефоні й вужчих ПК її немає, на головну веде логотип */
+.site-header .main-menu > li.menu-home {
+    display: none;
+}
+
+@media (min-width: 1180px) {
+    .site-header .main-menu > li.menu-home {
+        display: block;
+    }
+
+    body .site-header .main-menu > li.menu-home {
+        margin-right: 8px;
+    }
+
+    body .site-header .main-menu > li.menu-home > a {
+        padding: 7px 7px;
+    }
+
+    body .site-header .main-menu > li.menu-home > a::after {
+        left: 5px;
+        right: 5px;
+    }
+
+    .menu-home__ic {
+        display: block;
+        width: 20px;
+        height: 20px;
+    }
+
+    /* на головній іконка позначена постійною лінією, як поточна сторінка */
+    body.home .site-header .main-menu > li.menu-home > a::after {
+        transform: scaleX(1);
     }
 }
