@@ -83,7 +83,8 @@ PhysCalc.start(({ L }) => {
 
   // підписи й видимість полів за типом авто
   const show = (el, id, on) => { const w = el(id + "W"); if (w) w.style.display = on ? "" : "none"; };
-  const setText = (el, id, t) => { const e = el(id); if (e) e.textContent = t; };
+  // зірочка обов'язкового поля (.ph__star від рушія) лишається в мітці після зміни тексту
+  const setText = (el, id, t) => { const e = el(id); if (!e) return; const st = e.querySelector(".ph__star"); e.textContent = t; if (st) e.appendChild(st); };
   const consPh = (u) => L((F.CONS[u] || F.CONS.l100km).ph, (F.CONS[u] || F.CONS.l100km).phEn), ecPh = (u) => L((F.ECONS[u] || F.ECONS.k100km).ph, (F.ECONS[u] || F.ECONS.k100km).phEn);
 
   // зчитування параметрів авто з полів (префікс p: «t», «b» чи «cA»…) → для F.trip; помилка → {err}
