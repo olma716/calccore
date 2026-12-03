@@ -423,7 +423,7 @@
   function closeUnits(except) { unitLists.forEach((w) => { if (w !== except && !w._list.hidden) { w._list.hidden = true; w._btn.setAttribute("aria-expanded", "false"); } }); }
   function enhanceUnit(sel) {
     const wrap = document.createElement("div"), lab = sel.getAttribute("aria-label") || "";
-    wrap.className = "ph__usel" + (sel.classList.contains("ph__unit--wide") ? " ph__usel--wide" : "");
+    wrap.className = "ph__usel" + (sel.classList.contains("ph__unit--wide") ? " ph__usel--wide" : "") + (sel.classList.contains("ph__unit--cur") ? " ph__usel--cur" : "");
     wrap.innerHTML = '<button type="button" class="ph__uselBtn" aria-haspopup="listbox" aria-expanded="false" aria-label="' + esc(lab) + '"><span></span><span class="ph__caret" aria-hidden="true"></span></button><ul class="ph__uselList" role="listbox" aria-label="' + esc(lab) + '" hidden></ul>';
     const btn = wrap.firstChild, list = wrap.lastChild, txt = btn.firstChild;
     wrap._btn = btn; wrap._list = list; wrap._sel = sel; wrap._sig = null;
@@ -442,7 +442,8 @@
       const search = opts.length > SEARCH_MIN ? '<li class="ph__uselSearchRow" role="presentation"><input type="text" class="ph__uselSearch" autocomplete="off" spellcheck="false" placeholder="' + esc(L("Пошук…", "Search…")) + '" aria-label="' + esc(L("Пошук", "Search")) + '"></li>' : "";
       const html = search + body + (search ? '<li class="ph__uselNone" role="presentation" hidden>' + esc(L("Нічого не знайдено", "Nothing found")) + "</li>" : "");
       if (html !== wrap._sig) { wrap._sig = html; list.innerHTML = html; }
-      const cur = sel.selectedIndex, label = cur >= 0 && opts[cur] ? opts[cur].textContent : "", lh = flag(opts[cur]) + esc(label);
+      // option з data-short показує на закритій кнопці короткий підпис (напр. код валюти), у списку — повну назву
+      const cur = sel.selectedIndex, label = cur >= 0 && opts[cur] ? opts[cur].dataset.short || opts[cur].textContent : "", lh = flag(opts[cur]) + esc(label);
       if (txt._h !== lh) { txt._h = lh; txt.innerHTML = lh; }
       allItems().forEach((li, i) => { const on = String(i === cur); if (li.getAttribute("aria-selected") !== on) li.setAttribute("aria-selected", on); });
       if (wrap.hidden !== sel.hidden) wrap.hidden = sel.hidden;

@@ -1,0 +1,33 @@
+/* cb.css — калькулятор кешбеку: таблиця категорій (назва, витрати, відсотки, ліміт), кнопка «Додати категорію»; картки, смуга й легенда — з own.css */
+.cb__rows { display: grid; gap: 8px; }
+.cb__row { display: grid; align-items: center; gap: 8px; }
+.cb__row--my { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, .6fr) minmax(0, 1fr) 34px; }
+.cb__row--cmp { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) repeat(3, minmax(0, .6fr)) 34px; }
+.cb__head { color: #33446b; font-size: 12px; font-weight: 700; line-height: 1.25; }
+.cb__in { min-width: 0; width: 100%; }
+.cb__del { width: 34px; height: 36px; border: 1px solid #d6dff1; border-radius: 10px; background: #fff; color: #5b6b8c; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.cb__del:hover:not(:disabled) { border-color: #c0392b; color: #c0392b; background: #fdf1ef; }
+.cb__del:disabled { opacity: .35; cursor: default; }
+.cb__del:focus-visible { outline: 2px solid #283b69; outline-offset: 2px; }
+.cb__add { margin-top: 10px; }
+.cb__add:disabled { opacity: .5; cursor: default; }
+
+/* телефон: назва на весь рядок, числа під нею; підписи колонок — над числами */
+@media (max-width: 640px) {
+    .cb__rows .cb__head { padding: 0 9px; border: 0; font-size: 11px; }
+    .cb__head > span:first-child { display: none; }
+    .cb__row--my { grid-template-columns: minmax(0, 1fr) minmax(0, .7fr) minmax(0, 1fr) 34px; padding: 8px; border: 1px solid #e3e9f6; border-radius: 12px; }
+    .cb__row--my .cb__in--n { grid-column: 1 / -1; }
+    .cb__row--cmp { grid-template-columns: minmax(0, 1.2fr) repeat(3, minmax(0, .8fr)) 34px; padding: 8px; border: 1px solid #e3e9f6; border-radius: 12px; }
+    .cb__row--cmp .cb__in--n { grid-column: 1 / -1; }
+}
+
+/* компактний вибір валюти (прапорець + код); у рядку «Валюта + Податок» валюта за шириною, податок — решта рядка */
+.ph .ph__usel--cur { flex: 0 0 auto; width: auto; max-width: none; }
+.ph .ph__usel--cur .ph__uselBtn { min-width: 96px; }
+.ph .ph__usel--cur .ph__uselList { left: 0; right: auto; width: max-content; max-width: min(300px, 86vw); }
+.cb__curRow { grid-template-columns: auto minmax(0, 330px); }
+.cb__curRow > .ph__var:nth-child(n+3) { grid-column: 1 / -1; max-width: 220px; }
+.cb__iu { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.cb__iu > .ph__input { flex: 1 1 auto; min-width: 0; }
+.cb__iu .ph__usel--cur .ph__uselList { left: auto; right: 0; }
