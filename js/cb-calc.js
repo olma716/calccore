@@ -109,7 +109,7 @@ PhysCalc.start(({ L }) => {
     box.addEventListener("click", (e) => { const b = e.target.closest("button[data-del]"); if (!b || S[mk].rows.length <= 1) return; S[mk].rows.splice(Number(b.dataset.del), 1); renderRows(mk, h); h.maybeCalc(); });
     const add = h.el(mk + "Add"); if (add) add.addEventListener("click", () => { if (S[mk].rows.length >= MAX_ROWS) return; S[mk].rows.push(mk === "my" ? { n: "", s: "", p: "", c: "" } : { n: "", s: "", a: "", b: "", c: "" }); renderRows(mk, h); const last = h.el(mk + "Rows").querySelector(".cb__row[data-i]:last-child input"); if (last) last.focus(); });
   }
-  const addBtn = (mk) => '<button type="button" class="ph__btn cb__add" id="' + mk + 'Add">+ ' + L("Додати категорію", "Add a category") + "</button>";
+  const addBtn = (mk) => '<button type="button" class="ph__btn ph__btn--primary cb__add" id="' + mk + 'Add">+ ' + L("Додати категорію", "Add a category") + "</button>";
 
   // ----- перевірка чисел -----
   const val = (v, min, max, label, opt) => { const x = W.num(v); if (x === "") return opt ? { v: 0, empty: true } : { empty: true }; if (x === null || x < min || x > max) return { err: label + L(": число від ", ": a number from ") + W.fmt(min, 0) + L(" до ", " to ") + W.fmt(max, 0) + "." }; return { v: x }; };

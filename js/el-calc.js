@@ -140,7 +140,7 @@ PhysCalc.start(({ L }) => {
   }
   let qkDoc = false;
   function setQk(mk, h, open) { const qb = h.el(mk + "QkBtn"), ls = h.el(mk + "Chips"); if (!qb || !ls) return; qb.setAttribute("aria-expanded", open ? "true" : "false"); ls.hidden = !open; }
-  const addBtn = (mk) => '<button type="button" class="ph__btn el__add" id="' + mk + 'Add">+ ' + L("Додати прилад", "Add an appliance") + "</button>";
+  const addBtn = (mk) => '<button type="button" class="ph__btn ph__btn--primary el__add" id="' + mk + 'Add">+ ' + L("Додати прилад", "Add an appliance") + "</button>";
   // типові прилади — список, що розкривається кнопкою поруч із «Додати прилад»
   const qn = (v) => { const g = (sep) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, sep); return L(g(" ").replace(".", ","), g(",")); };
   const qHint = (mk, a) => mk === "ap" && a[4] === "y" ? qn(a[3]) + " " + L("кВт·год/рік", "kWh/yr") : qn(a[3]) + " " + L("Вт", "W") + (mk === "ap" && a[5] ? " · " + qn(a[5]) + " " + L("год/день", "h/day") : "") + (mk === "ap" && Number(a[7]) > 1 ? " · ×" + a[7] : "");
