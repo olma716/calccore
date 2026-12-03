@@ -1,0 +1,34 @@
+/* bc.css — «Країна за штрихкодом»: поле з кнопкою сканера, вікно камери з рамкою, малюнок штрихкоду, статуси й мітки країн */
+.bc__mono { font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace; letter-spacing: .02em; }
+.bc__iu { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.bc__iu > .ph__input { flex: 1 1 auto; min-width: 0; }
+.ph .ph__btn.bc__scan { flex: 0 0 auto; min-width: 0; height: auto; min-height: 44px; gap: 8px; padding: 0 14px; background: #e4edfd; color: #1d3f8f; border: 1px solid #b5c9f0; box-shadow: 0 1px 2px rgba(29, 63, 143, .06), 0 3px 8px rgba(29, 63, 143, .10); }
+.ph .ph__btn.bc__scan:hover { background: #d7e4fc; border-color: #8fadea; }
+.ph .ph__btn.bc__scan.is-on { background: #fdecea; color: #a52a1f; border-color: #f0b7b0; }
+.bc__scan svg { flex: 0 0 18px; }
+
+/* камера: відео з рамкою-прицілом і червоною лінією */
+.bc__cam { margin-top: 12px; }
+.bc__cam[hidden] { display: none; }
+.bc__camIn { position: relative; overflow: hidden; border-radius: 14px; background: #0d1526; aspect-ratio: 16 / 10; max-height: 60vh; }
+.bc__video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.bc__frame { position: absolute; left: 10%; right: 10%; top: 28%; bottom: 28%; border: 2px solid rgba(255, 255, 255, .9); border-radius: 12px; box-shadow: 0 0 0 9999px rgba(8, 14, 28, .38); pointer-events: none; }
+.bc__frame > i { position: absolute; left: 6%; right: 6%; top: 50%; height: 2px; background: #ff4d4d; box-shadow: 0 0 8px rgba(255, 77, 77, .9); animation: bcScan 1.6s ease-in-out infinite alternate; }
+@keyframes bcScan { from { transform: translateY(-26px); } to { transform: translateY(26px); } }
+@media (prefers-reduced-motion: reduce) { .bc__frame > i { animation: none; } }
+.bc__camMsg { margin-top: 8px; color: #33446b; font-size: 13px; font-weight: 600; }
+.bc__camMsg:empty { display: none; }
+.bc__camMsg--err { color: #b3261e; }
+
+/* малюнок штрихкоду в результаті */
+.bc__pic { display: flex; justify-content: center; margin: 14px 0 4px; }
+.bc__svg { width: 100%; max-width: 230px; height: auto; border-radius: 8px; box-shadow: 0 1px 3px rgba(31, 47, 85, .12); }
+.bc__svgT { font: 600 10px ui-monospace, Consolas, monospace; }
+
+.bc__err { border-color: #f0b7b0; background: #fdf1ef; }
+.bc__st--ok { color: #1e7a3c; font-weight: 700; }
+.bc__st--bad { color: #b3261e; font-weight: 700; }
+.bc__spec { color: #5b6b8c; font-style: italic; }
+.bc__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.bc__tag { display: inline-flex; align-items: center; gap: 6px; padding: 5px 10px; border: 1px solid #c9d4ec; border-radius: 999px; background: #eef3fd; color: #1f2f55; font-size: 13px; font-weight: 600; }
+.bc__tag b { color: #1d3f8f; }
