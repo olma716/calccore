@@ -106,7 +106,8 @@ PhysCalc.start(({ L }) => {
     return { o };
   }
   // поля авто (пальне, електрика, частка) для вкладок «Поїздка» й «Бюджет» і кожного авто в «Порівнянні»
-  const carFields = (p) => fld(p + "Type", L("Тип авто", "Car type"), typeSel(p + "Type"), true) +
+  const typeFld = (p, full) => fld(p + "Type", L("Тип авто", "Car type"), typeSel(p + "Type"), full);
+  const carFields = (p, noType) => (noType ? "" : typeFld(p, true)) +
     fld(p + "Cons", L("Витрата пального", "Fuel consumption"), iu(inp(p + "Cons", "7,5", 8), consSel(p + "ConsU"))) +
     fld(p + "Fp", L("Ціна пального", "Fuel price"), iu(inp(p + "Fp", "0", 10), priceSel(p + "FpU"))) +
     fld(p + "Ec", L("Витрата електрики", "Electricity consumption"), iu(inp(p + "Ec", "17", 8), ecSel(p + "EcU"))) +
@@ -120,6 +121,7 @@ PhysCalc.start(({ L }) => {
     setText(el, p + "FpL", L("Ціна пального, ", "Fuel price, ") + sym()); setText(el, p + "EpL", L("Ціна електрики, ", "Electricity price, ") + sym() + L(" за кВт·год", " per kWh"));
   }
   const curFld = (mk) => fld(CUR_ID[mk], L("Валюта", "Currency"), curSel(CUR_ID[mk])) ;
+  const curRow = (mk, togHtml) => '<div class="ph__vars ph__mt12 fl__curRow">' + curFld(mk) + '<div class="ph__var fl__rtVar">' + togHtml + "</div></div>";
   const curHint = () => '<div class="ph__hint fl__curNote" id="curNote" aria-live="polite"></div>';
   const energyTxt = (r) => (r.t.liq ? n1(r.liters, 2) + L(" л", " L") : "") + (r.t.liq && r.t.ev ? " + " : "") + (r.t.ev ? n1(r.kwhGrid, 1) + L(" кВт·год", " kWh") : "");
 
@@ -128,8 +130,8 @@ PhysCalc.start(({ L }) => {
     key: "trip", type: "custom", req: () => ["tDist"].concat(F.typeOf(S.trip.tType).liq ? ["tCons", "tFp"] : []).concat(F.typeOf(S.trip.tType).ev ? ["tEc", "tEp"] : []), nameUk: "Поїздка", nameEn: "Trip",
     build(body, x, h) {
       const { el } = h;
-      body.innerHTML = '<div class="ph__vars">' + fld("tDist", L("Відстань маршруту", "Route distance"), iu(inp("tDist", L("500", "300"), 16), distSel("tDistU")), true) + "</div>" + tog("tRt", L("Туди й назад (відстань і платні дороги × 2)", "Round trip (distance and tolls × 2)"), S.trip.tRt) +
-        '<div class="ph__vars ph__mt12">' + carFields("t") + curFld("trip") + "</div>" + curHint() +
+      body.innerHTML = '<div class="ph__vars">' + fld("tDist", L("Відстань маршруту", "Route distance"), iu(inp("tDist", L("500", "300"), 16), distSel("tDistU"))) + typeFld("t", false) + "</div>" +
+        '<div class="ph__vars ph__mt12">' + carFields("t", true) + "</div>" + curRow("trip", tog("tRt", L("Туди й назад (відстань і платні дороги × 2)", "Round trip (distance and tolls × 2)"), S.trip.tRt)) + curHint() +
         fold("flTrip", L("Пасажири, платні дороги, бак", "Passengers, tolls, tank"), '<div class="ph__vars">' + fld("tPeople", L("Людей в авто", "People in the car"), inp("tPeople", "1", 2, "numeric")) + fld("tToll", L("Платні дороги (в один бік)", "Tolls (one way)"), inp("tToll", "0", 16)) + fld("tPark", L("Паркінг та інше", "Parking and other"), inp("tPark", "0", 16)) + fld("tTank", L("Обʼєм бака, л", "Tank size, L"), inp("tTank", "50", 6)) + fld("tBat", L("Ємність батареї, кВт·год", "Battery capacity, kWh"), inp("tBat", "60", 6)) + "</div>");
       paint("trip", el);
       RELABEL.trip = () => { const s = S.trip, t = F.typeOf(s.tType); carRelabel(el, s, "t", "trip"); show(el, "tTank", t.liq); show(el, "tBat", t.ev); setText(el, "tTollL", L("Платні дороги (в один бік), ", "Tolls (one way), ") + sym()); setText(el, "tParkL", L("Паркінг та інше, ", "Parking and other, ") + sym()); };
@@ -170,9 +172,9 @@ PhysCalc.start(({ L }) => {
     key: "cmp", type: "custom", req: () => ["cDist"], nameUk: "Порівняння", nameEn: "Comparison",
     build(body, x, h) {
       const { el } = h;
-      body.innerHTML = '<div class="ph__vars">' + fld("cDist", L("Відстань маршруту", "Route distance"), iu(inp("cDist", L("500", "300"), 16), distSel("cDistU"))) + fld("cYear", L("Пробіг на рік", "Distance per year"), inp("cYear", L("15 000", "12,000"), 16)) + "</div>" + tog("cRt", L("Туди й назад", "Round trip"), S.cmp.cRt) +
+      body.innerHTML = '<div class="ph__vars">' + fld("cDist", L("Відстань маршруту", "Route distance"), iu(inp("cDist", L("500", "300"), 16), distSel("cDistU"))) + fld("cYear", L("Пробіг на рік", "Distance per year"), inp("cYear", L("15 000", "12,000"), 16)) + "</div>" +
         CAR.map((xx, i) => fold("flCar" + xx, L("Авто ", "Car ") + CAR_N(i) + (i === 2 ? L(" (необов'язково)", " (optional)") : ""), '<div class="ph__vars">' + fld("c" + xx + "Name", L("Назва", "Name"), inp("c" + xx + "Name", L("Авто ", "Car ") + CAR_N(i), 30, "text")) + carFields("c" + xx) + "</div>", i < 2)).join("") +
-        '<div class="ph__vars ph__mt12">' + curFld("cmp") + "</div>" + curHint() +
+        curRow("cmp", tog("cRt", L("Туди й назад", "Round trip"), S.cmp.cRt)) + curHint() +
         hint(L("Пробіг на рік потрібен для різниці за місяць і рік; якщо порожньо, береться 15 000 км. Третє авто враховується, щойно ви вкажете його витрату й ціну.", "The yearly distance gives the difference per month and year; if empty, 15,000 km is used. The third car counts as soon as you enter its consumption and price."));
       paint("cmp", el);
       RELABEL.cmp = () => { const s = S.cmp; CAR.forEach((xx) => carRelabel(el, s, "c" + xx, "cmp")); setText(el, "cYearL", L("Пробіг на рік, ", "Distance per year, ") + dl(s.cDistU)); };
@@ -291,5 +293,5 @@ PhysCalc.start(({ L }) => {
     share: shareOf("act"), apply: applyOf("act")
   };
 
-  return { modes: [trip, cmp, bud, act], exactNote: false, onReset() { Object.keys(DEF).forEach((k) => { S[k] = Object.assign({}, DEF[k]); }); } };
+  return { modes: [trip, cmp, bud, act], exactNote: false, reqNoteEnd: true, onReset() { Object.keys(DEF).forEach((k) => { S[k] = Object.assign({}, DEF[k]); }); } };
 });

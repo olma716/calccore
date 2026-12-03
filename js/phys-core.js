@@ -247,7 +247,8 @@
       if (inp) { if (want) inp.setAttribute("aria-required", "true"); else inp.removeAttribute("aria-required"); }
     });
     let note = body.querySelector(".ph__reqnote");
-    if (ids.length && !note) { const vars = body.querySelector(".ph__vars"); if (vars) { vars.insertAdjacentHTML("afterend", '<div class="ph__hint ph__mt12 ph__reqnote"><span class="ph__star">*</span> ' + L("— обов'язкові для заповнення поля", "— required fields") + "</div>"); } }
+    // CFG.reqNoteEnd: підпис про зірочку — у самому низу полів (над «Розрахувати»), а не після першої групи полів
+    if (ids.length && !note) { const html = '<div class="ph__hint ph__mt12 ph__reqnote"><span class="ph__star">*</span> ' + L("— обов'язкові для заповнення поля", "— required fields") + "</div>"; if (CFG.reqNoteEnd) body.insertAdjacentHTML("beforeend", html); else { const vars = body.querySelector(".ph__vars"); if (vars) vars.insertAdjacentHTML("afterend", html); } }
     else if (note) note.hidden = !ids.length;
   }
   function syncFind() {
