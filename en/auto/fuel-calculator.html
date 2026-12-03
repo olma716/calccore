@@ -15,177 +15,160 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="light" />
 
-    <title>Fuel Cost Calculator: Trip Cost and Car Comparison | CalcCore</title>
+    <title>Fuel Cost Calculator: Trip Cost, Consumption and Car Comparison | CalcCore</title>
     <meta name="description"
-        content="Fuel cost calculator: trip cost in km or miles, in UAH, USD, EUR and other currencies, round trip, per person. Compare 1–2 cars." />
+        content="What a trip costs on petrol, diesel, LPG or electricity: round trip, per person, with tolls. Compare 2–3 cars, see how far a fuel budget goes and work out your real mpg or L/100 km." />
 
-    <!-- Canonical (EN clean URL) -->
     <link rel="canonical" href="https://calccore.net/en/auto/fuel-calculator" />
-
-    <!-- hreflang -->
     <link rel="alternate" hreflang="uk" href="https://calccore.net/auto/fuel-calculator" />
     <link rel="alternate" hreflang="en" href="https://calccore.net/en/auto/fuel-calculator" />
-    <link rel="alternate" hreflang="x-default" href="https://calccore.net/" />
+    <link rel="alternate" hreflang="x-default" href="https://calccore.net/auto/fuel-calculator" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CalcCore" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="uk_UA" />
-    <meta property="og:title" content="Fuel Cost Calculator: Trip Cost and Car Comparison" />
-    <meta property="og:description" content="Fuel cost calculator: trip cost in km or miles, in UAH, USD, EUR and other currencies, round trip, per person. Compare 1–2 cars." />
+    <meta property="og:title" content="Fuel Cost Calculator: Trip Cost, Consumption and Car Comparison" />
+    <meta property="og:description" content="What a trip costs on petrol, diesel, LPG or electricity: round trip, per person, with tolls. Compare 2–3 cars, see how far a fuel budget goes and work out your real mpg or L/100 km." />
     <meta property="og:url" content="https://calccore.net/en/auto/fuel-calculator" />
     <meta property="og:image" content="https://calccore.net/assets/og-calccore.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="CalcCore: free online calculators" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Fuel Cost Calculator: Trip Cost and Car Comparison" />
-    <meta name="twitter:description" content="Fuel cost calculator: trip cost in km or miles, in UAH, USD, EUR and other currencies, round trip, per person. Compare 1–2 cars." />
+    <meta name="twitter:title" content="Fuel Cost Calculator: Trip Cost, Consumption and Car Comparison" />
+    <meta name="twitter:description" content="What a trip costs on petrol, diesel, LPG or electricity: round trip, per person, with tolls. Compare 2–3 cars, see how far a fuel budget goes and work out your real mpg or L/100 km." />
     <meta name="twitter:image" content="https://calccore.net/assets/og-calccore.png" />
 
-    <!-- Styles -->
     <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/style.css?v=20261203s28" />
-    <link rel="stylesheet" href="/css/fuel.css?v=20261117fu1" />
+    <link rel="stylesheet" href="/css/ph.css?v=20261118cb2" />
+    <link rel="stylesheet" href="/css/own.css?v=20261203fl4" />
+    <link rel="stylesheet" href="/css/fl.css?v=20261203fl4" />
     <link rel="stylesheet" href="/css/seo-block.css?v=20261119sb5" />
 
-    <!-- JS -->
-    <script src="/js/i18n.js?v=20261018sel3" defer></script>
-    <script src="/js/fuel.js?v=20261018sel3" defer></script>
+    <script src="/js/i18n.js?v=20261118cb2" defer></script>
+    <script src="/js/phys-core.js?v=20261203fl4" defer></script>
+    <script src="/js/km-data.js?v=20261118cb2" defer></script>
+    <script src="/js/fl-data.js?v=20261203fl4" defer></script>
+    <script src="/js/fl-calc.js?v=20261203fl4" defer></script>
 
-    <!-- JSON-LD -->
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
+  "@type": [
+    "SoftwareApplication",
+    "WebApplication"
+  ],
   "@id": "https://calccore.net/en/auto/fuel-calculator#app",
   "name": "Fuel Cost Calculator",
-  "description": "Fuel cost calculator: trip cost in km or miles, in UAH, USD, EUR and other currencies, round trip, per person. Compare 1–2 cars.",
+  "description": "An online fuel and electricity cost calculator: trip cost for a petrol, diesel, LPG, hybrid, plug-in hybrid or electric car, round trip, per person, with tolls and parking, full-tank range and cost; a comparison of 2–3 cars per trip, month and year; how far a budget goes; actual consumption from two full fills. Miles or km, mpg, L/100 km, km/L, price per gallon or litre, 16 currencies converted at the NBU rate.",
   "url": "https://calccore.net/en/auto/fuel-calculator",
-  "applicationCategory": "FinanceApplication",
+  "applicationCategory": "UtilitiesApplication",
   "operatingSystem": "Any",
   "isAccessibleForFree": true,
   "inLanguage": "en",
   "publisher": {
-    "@id": "https://calccore.net/#org"
+    "@type": "Organization",
+    "@id": "https://calccore.net/#org",
+    "name": "CalcCore",
+    "url": "https://calccore.net/"
   },
   "offers": {
     "@type": "Offer",
     "price": "0",
-    "priceCurrency": "USD"
+    "priceCurrency": "UAH"
   },
   "featureList": [
-    "Round trip cost",
-    "Cost per person",
-    "How far a fuel budget goes",
-    "Distance in km, miles and nautical miles",
-    "Consumption in L/100 km, L/100 mi, km/L and mpg",
-    "Fuel price per litre or gallon",
-    "Tolls and parking",
-    "Compare two cars: gasoline, diesel, hybrid, EV",
-    "Currency selection: hryvnia, USD, EUR, GBP, PLN and more (NBU rate)"
+    "Trip cost, per mile and per 100 miles",
+    "Round trip, per person, tolls and parking",
+    "Petrol, diesel, LPG, hybrid, plug-in hybrid, electric",
+    "Compare 2–3 cars per trip, month and year",
+    "How far your fuel budget goes",
+    "Actual mpg or L/100 km from a full tank",
+    "Miles or km, mpg, L/100 km, km/L, gallons or litres",
+    "16 currencies converted at the NBU rate"
   ]
 }
-</script>
-<script type="application/ld+json">
+    </script>
+    <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
-      "@id": "https://calccore.net/#org",
-      "name": "CalcCore",
-      "url": "https://calccore.net/",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://calccore.net/assets/logo.png"
-      }
-    },
-    {
-      "@type": "WebSite",
-      "@id": "https://calccore.net/#website",
-      "url": "https://calccore.net/",
-      "name": "CalcCore",
-      "publisher": {
-        "@id": "https://calccore.net/#org"
-      },
-      "inLanguage": "en"
-    },
-    {
       "@type": "WebPage",
       "@id": "https://calccore.net/en/auto/fuel-calculator#webpage",
       "url": "https://calccore.net/en/auto/fuel-calculator",
-      "name": "Fuel Cost Calculator: Trip Cost and Car Comparison | CalcCore",
-      "description": "Fuel cost calculator: trip cost in km or miles, in UAH, USD, EUR and other currencies, round trip, per person. Compare 1–2 cars.",
+      "name": "Fuel Cost Calculator: Trip Cost, Consumption and Car Comparison | CalcCore",
+      "description": "What a trip costs on petrol, diesel, LPG or electricity: round trip, per person, with tolls. Compare 2–3 cars, see how far a fuel budget goes and work out your real mpg or L/100 km.",
       "isPartOf": {
         "@id": "https://calccore.net/#website"
       },
       "about": {
         "@id": "https://calccore.net/en/auto/fuel-calculator#app"
       },
+      "breadcrumb": {
+        "@id": "https://calccore.net/en/auto/fuel-calculator#breadcrumb"
+      },
+      "dateModified": "2026-12-03",
       "inLanguage": "en"
     },
     {
-      "@type": "SoftwareApplication",
-      "@id": "https://calccore.net/en/auto/fuel-calculator#app",
-      "name": "Fuel Cost Calculator",
-      "description": "Calculates trip cost (round trip), cost per person and how far a budget goes for one or two vehicles (gas/diesel, hybrid, or electric).",
-      "url": "https://calccore.net/en/auto/fuel-calculator",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Any",
-      "isAccessibleForFree": true,
-      "inLanguage": "en",
-      "publisher": {
-        "@id": "https://calccore.net/#org"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "UAH"
-      },
-      "featureList": [
-        "Round trip cost",
-        "Cost per person",
-        "How far a fuel budget goes",
-        "Distance in km, miles and nautical miles",
-        "Consumption in L/100 km, L/100 mi, km/L and mpg",
-        "Fuel price per litre or gallon",
-        "Tolls and parking",
-        "Compare two cars: gasoline, diesel, hybrid, EV",
-        "Currency selection: hryvnia, USD, EUR, GBP, PLN and more (NBU rate)"
+      "@type": "BreadcrumbList",
+      "@id": "https://calccore.net/en/auto/fuel-calculator#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "CalcCore",
+          "item": "https://calccore.net/en/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Auto",
+          "item": "https://calccore.net/en/auto"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Fuel Cost Calculator",
+          "item": "https://calccore.net/en/auto/fuel-calculator"
+        }
       ]
-    },
+    }
+  ]
+}
+    </script>
+    <script type="application/ld+json">
     {
+      "@context": "https://schema.org",
       "@type": "FAQPage",
       "@id": "https://calccore.net/en/auto/fuel-calculator#faq",
-      "url": "https://calccore.net/en/auto/fuel-calculator",
-      "isPartOf": {
-        "@id": "https://calccore.net/#website"
-      },
       "inLanguage": "en",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "How much does 100 km cost on gasoline?",
+          "name": "How much does 100 miles cost on gasoline?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "It depends on fuel consumption and price per liter. For example, 8 L/100 km at 55 UAH/L costs 440 UAH per 100 km."
+            "text": "100 divided by your mpg, times the price per gallon. For example, at 31 mpg and $3.40 a gallon 100 miles cost about $10.97, or about $0.11 per mile."
           }
         },
         {
           "@type": "Question",
-          "name": "How much does 1 km cost in an electric car?",
+          "name": "How much does 1 mile cost in an electric car?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "If an EV uses 18 kWh per 100 km and electricity costs 6 UAH per kWh, then 1 km costs about 1.08 UAH (before losses)."
+            "text": "If an EV does 3.6 miles per kWh, electricity costs $0.17 per kWh and charging losses are 10%, one mile costs about $0.05."
           }
         },
         {
           "@type": "Question",
-          "name": "What’s cheaper — an EV or a gasoline car?",
+          "name": "What is cheaper — an EV or a gasoline car?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "In most cases an EV is cheaper to run, especially with frequent driving and home charging. This calculator helps compare EV, hybrid and ICE precisely."
+            "text": "On fuel an EV is usually several times cheaper, especially with home charging. Compare your cars on the “Comparison” tab, and the full cost with depreciation in the car ownership cost calculator."
           }
         },
         {
@@ -193,15 +176,7 @@
           "name": "How do I calculate trip expenses?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter trip distance, fuel or electricity consumption and price. The calculator shows total cost, cost per 1 km and per 100 km."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Can I compare two cars?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Yes. Click “Add Car 2” and compare any two cars — diesel vs hybrid or EV vs gasoline — to see which is cheaper to operate."
+            "text": "Enter the route distance, fuel or electricity consumption and price. The calculator shows the total cost, the cost per mile and per 100 miles, how much fuel you need and how far a full tank goes."
           }
         },
         {
@@ -209,7 +184,7 @@
           "name": "How do I calculate a round trip?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Turn on the “Round trip” switch: the calculator doubles the route distance and calculates fuel and cost for the whole journey."
+            "text": "Turn on the “Round trip” switch: the calculator doubles the distance and tolls and works out the fuel and cost for the whole journey."
           }
         },
         {
@@ -217,7 +192,15 @@
           "name": "How much does a trip cost per person?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter the number of people in the car: the calculator splits the trip cost equally and shows the amount per passenger."
+            "text": "Open the “Passengers, tolls, tank” block and enter the number of people: the calculator splits the cost, tolls and parking included, equally."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I compare several cars?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on the “Comparison” tab — up to three cars of any type: petrol, diesel, LPG, hybrid, plug-in hybrid or electric. The calculator shows which is cheaper per trip, month and year."
           }
         },
         {
@@ -225,23 +208,23 @@
           "name": "How far will my fuel budget take me?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Enter an amount in the “Fuel budget” field: the calculator shows how many kilometres and litres you can cover with that money at your consumption and fuel price."
+            "text": "Enter the amount on the “Budget” tab with your consumption and fuel price: the calculator shows the distance and fuel, and if you enter a trip distance, how many such trips it covers."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I enter the distance in miles?",
+          "name": "How do I work out my real fuel consumption?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Choose “miles” or “nmi” (nautical miles) next to the distance field: the calculator converts them to kilometres (1 mile ≈ 1.609 km, 1 nautical mile = 1.852 km) and shows the cost per 1 km and per 1 mile. Fuel consumption can be entered in L/100 km, L/100 mi, km/L or mpg."
+            "text": "Fill the tank to full, reset the trip meter, and at the next stop fill to full again. Enter how much you put in and how far you drove on the “Actual consumption” tab: the calculator shows mpg, L/100 km and km/L."
           }
         },
         {
           "@type": "Question",
-          "name": "Can I enter the fuel price per gallon?",
+          "name": "Can I use kilometres, litres and L/100 km?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Next to the price field choose “UAH / US gal” or “UAH / UK gal”: the calculator converts the price to litres (1 US gallon ≈ 3.785 L, 1 UK gallon ≈ 4.546 L) and shows the result in hryvnias."
+            "text": "Yes. The distance can be in miles or kilometres, consumption in mpg (US or UK), L/100 km or km/L, and the price per gallon or litre. The conversions are exact: 1 mile = 1.609344 km, a US gallon = 3.785 L, a UK gallon = 4.546 L."
           }
         },
         {
@@ -249,7 +232,7 @@
           "name": "How do I include tolls and parking?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Open the “Costs and budget” block and enter the tolls (one way — doubled for a round trip) and parking for the whole trip: these amounts are added to the fuel cost in the total result."
+            "text": "Open the “Passengers, tolls, tank” block: tolls are entered one way and doubled for a round trip, parking and other costs for the whole trip."
           }
         },
         {
@@ -257,444 +240,229 @@
           "name": "Can I calculate in another currency?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Choose a currency at the top of the calculator: USD, EUR, GBP, CHF, PLN, CZK, HUF, RON, CAD, AUD or TRY. Amounts you've entered and the approximate fuel prices are converted at the NBU rate, and all results are shown in the selected currency."
+            "text": "Yes, there are 16 currencies. When you switch, the amounts you entered are converted at the NBU rate and all results are shown in the selected currency."
           }
         }
       ]
     }
-  ]
-}
-</script>
+    </script>
 </head>
 
-
-<body class="fuel-page">
+<body class="ph-page ph-modern">
     <div id="header"></div>
 
-    <main class="fuel-main">
-        <section class="fuel-shell">
-            <div class="fuel-wrap">
+    <main class="container">
+        <section class="ph" id="ph">
+            <div class="ph__wrap">
 
-                <div class="fuel-titlebar">
-                    <h1 class="fuel-h1">Fuel Cost and Trip Calculator</h1>
-                    <p class="fuel-p">Estimate fuel/energy usage and trip cost. Compare 1–2 cars and yearly expenses.
-                    </p>
+                <div class="ph__titlebar">
+                    <h1 class="ph__h1">Fuel Cost Calculator</h1>
+                    <p class="ph__p">Enter the distance, consumption and fuel or electricity price, and the calculator shows what the trip costs: in total, as a round trip, per person and with tolls. Compare 2–3 cars per trip and per year, see how far your budget goes and work out your real consumption from a full tank.</p>
                 </div>
 
-                <!-- TOP BAR: auto calculation -->
-                <div class="fuel-topbar">
-                    <label class="auto-toggle" title="If disabled — calculation runs only when you press the button">
-                        <input type="checkbox" id="auto_calc_toggle" checked />
-                        <span class="auto-ui"></span>
-                        <span class="auto-text">Auto-calculate</span>
-                    </label>
-                </div>
+                <div class="ph__grid">
 
-                <!-- GLOBAL INPUTS -->
-                <div class="global-cards">
-                    <div class="global-card">
-                        <div class="cc-title"><h2 class="cc-h2">Route</h2>
-                        <button type="button" class="icon-btn route-reset" data-fuel-action="clear" data-fuel-scope="route" title="Reset route and costs" aria-label="Reset route and costs"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
-                        <div class="cur-dd" id="cur_dd">
-                            <button type="button" class="cur-btn" id="cur_btn" aria-haspopup="listbox" aria-expanded="false" aria-label="Currency">
-                                <img class="cur-flag" id="cur_flag" src="/assets/flags/ua.png" width="20" height="14" alt="" />
-                                <span class="cur-code" id="cur_code">UAH</span>
-                                <span class="cur-caret" aria-hidden="true"></span>
-                            </button>
-                            <ul class="cur-list" id="cur_list" role="listbox" aria-label="Currency" hidden></ul>
-                            <select id="currency_select" hidden aria-hidden="true" tabindex="-1"><option value="UAH">UAH</option></select>
-                        </div>
-                        </div>
-                        <div class="global-grid">
-                        <div class="field">
-                        <label for="global_distance">Trip distance (<span data-unit-label>km</span>)</label>
-                        <div class="input-unit">
-                        <input id="global_distance" type="number" inputmode="decimal" placeholder="e.g. 450" />
-                        <select id="global_unit" aria-label="Distance unit"><option value="km">km</option><option value="mi">miles</option><option value="nmi" title="nautical miles">nmi</option></select>
-                        </div>
-                        <div class="route-note" id="route_note" aria-live="polite"></div>
-                        </div>
-                        <div class="field field-rt">
-                        <label class="auto-toggle rt-toggle" for="global_round_trip">
-                        <input type="checkbox" id="global_round_trip" />
-                        <span class="auto-ui"></span>
-                        <span class="auto-text">Round trip</span>
+                    <!-- LEFT -->
+                    <div class="evc-topline">
+                        <label class="evc-autocalc">
+                            <input type="checkbox" id="autoCalc" checked>
+                            <span>Auto-calculate</span>
                         </label>
-                        <div class="route-note" id="rt_note" aria-live="polite"></div>
-                        </div>
-                        </div>
                     </div>
-                    <details class="global-card cc-collapse" id="costs_card">
-                        <summary class="cc-title"><h2 class="cc-h2">Costs and budget</h2><span class="cc-badge" data-cur-code>UAH</span></summary>
-                        <div class="global-grid">
-                        <div class="field">
-                        <label for="global_budget">Fuel budget (<span data-cur>UAH</span>)</label>
-                        <input id="global_budget" type="number" inputmode="decimal" placeholder="e.g. 1000" />
-                        </div>
-                        <div class="field">
-                        <label for="global_tolls">Tolls (<span data-cur>UAH</span>)</label>
-                        <input id="global_tolls" type="number" inputmode="decimal" placeholder="e.g. 150" title="Tolls for one way; doubled for a round trip" />
-                        <div class="field-note">one way; doubled for a round trip</div>
-                        </div>
-                        <div class="field">
-                        <label for="global_parking">Parking and other (<span data-cur>UAH</span>)</label>
-                        <input id="global_parking" type="number" inputmode="decimal" placeholder="e.g. 100" title="Parking and other costs for the whole trip" />
-                        <div class="field-note">total for the whole trip</div>
-                        </div>
-                        <div class="field">
-                        <label for="global_people">People in the car</label>
-                        <input id="global_people" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 1" />
-                        </div>
-                        <div class="field" id="year_km_field">
-                        <label for="global_year_km">Annual mileage (<span data-unit-label>km</span>)</label>
-                        <input id="global_year_km" type="number" inputmode="decimal" placeholder="e.g. 15000" />
-                        </div>
-                        </div>
-                    </details>
-                </div>
-
-                <div class="fuel-layout">
-                    <div class="fuel-inputs">
-                    <!-- CAR 1 -->
-                    <section id="car1_wrapper" class="car-card">
-                        <div class="car-head cc-title"><h2 class="cc-h2">Car 1</h2><span class="cc-badge" id="car1_badge"></span></div>
-
-                        <div class="field">
-                            <label for="car1_type">Powertrain</label>
-                            <select id="car1_type">
-                                <option value="ice">Gasoline / Diesel</option>
-                                <option value="hybrid">Hybrid</option>
-                                <option value="ev">Electric (EV)</option>
-                            </select>
+                    <div class="ph__card">
+                        <div class="ph__sectionTitle">
+                            <h2 class="ph__h2">Enter data</h2>
+                            <span class="ph__badge">Auto</span>
                         </div>
 
-                        <!-- ICE -->
-                        <div id="car1_blockICE" class="dyn-block">
-                            <div class="field">
-                                <label for="car1_consumption">Average consumption</label>
-                                <div class="input-unit">
-                                    <input id="car1_consumption" type="number" inputmode="decimal" placeholder="e.g. 7.5" />
-                                    <select id="car1_consUnit" aria-label="Consumption units"></select>
+                        <div class="ph__tabs ph__tabs--tiles" role="tablist">
+                            <button type="button" class="ph__tab ph__tab--tile is-active" data-m="trip" role="tab" aria-selected="true"><svg class="ph__tileIc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M12 19h4.5a3.5 3.5 0 0 0 0-7h-8a3.5 3.5 0 0 1 0-7H12"/></svg><span class="ph__tileTx"><b class="ph__tabT">Trip</b><span class="ph__ex">Route cost, per person, tank</span></span></button>
+                            <button type="button" class="ph__tab ph__tab--tile" data-m="cmp" role="tab" aria-selected="false"><svg class="ph__tileIc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20h10"/><path d="M6 6l6-1 6 1"/><path d="M12 3v17"/><path d="M9 12l-3-6-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3-6-3 6a3 3 0 0 0 6 0"/></svg><span class="ph__tileTx"><b class="ph__tabT">Comparison</b><span class="ph__ex">2–3 cars: per trip and per year</span></span></button>
+                            <button type="button" class="ph__tab ph__tab--tile" data-m="bud" role="tab" aria-selected="false"><svg class="ph__tileIc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8V5a1 1 0 0 0-1-1H6a2 2 0 0 0 0 4h12a1 1 0 0 1 1 1v3m0 4v3a1 1 0 0 1-1 1H6a2 2 0 0 1-2-2V6"/><path d="M20 12v4h-4a2 2 0 0 1 0-4h4"/></svg><span class="ph__tileTx"><b class="ph__tabT">Budget</b><span class="ph__ex">How far your money goes</span></span></button>
+                            <button type="button" class="ph__tab ph__tab--tile" data-m="act" role="tab" aria-selected="false"><svg class="ph__tileIc" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 22V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17"/><path d="M2 22h14"/><path d="M15 9h2a2 2 0 0 1 2 2v6a1.5 1.5 0 0 0 3 0V8l-3-3"/><path d="M6 8h6"/></svg><span class="ph__tileTx"><b class="ph__tabT">Actual consumption</b><span class="ph__ex">mpg or L/100 km from a full tank</span></span></button>
+                        </div>
+
+                        <div>
+                            <div class="ph__field ph__field--full" id="findFld">
+                                <span class="ph__label" id="fdLbl">What to find</span>
+                                <input type="hidden" id="find" value="x">
+                                <div class="ph__findRow">
+                                    <div class="ph__sel" id="fd_dd">
+                                        <button type="button" class="ph__selBtn" id="fd_btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="fdLbl fd_val"><span id="fd_val">—</span><span class="ph__caret" aria-hidden="true"></span></button>
+                                        <ul class="ph__selList" id="fd_list" role="listbox" aria-labelledby="fdLbl" hidden>
+                                            <li role="option" tabindex="-1" data-v="x" aria-selected="true">—</li>
+                                        </ul>
+                                    </div>
+                                    <select class="ph__unit" id="resUnit" aria-label="Unit of the result"></select>
                                 </div>
                             </div>
+                        </div>
+                        <div id="phBody"></div>
 
-                            <div class="field">
-                                <label for="car1_fuelType">Fuel type</label>
-                                <select id="car1_fuelType"><option value="">Custom price</option></select>
-                                <div class="fuel-price-note">Approximate prices as of October 2026 — check at the station.</div>
-                            </div>
-                            <div class="field">
-                                <label for="car1_fuelPrice">Fuel price</label>
-                                <div class="input-unit">
-                                    <input id="car1_fuelPrice" type="number" inputmode="decimal" placeholder="e.g. 55" />
-                                    <select id="car1_priceUnit" aria-label="Price units"></select>
+                        <details class="ph__setbox" id="setBox" hidden>
+                            <summary class="ph__cap"><span>Settings</span><span class="ph__caret" aria-hidden="true"></span></summary>
+                            <div class="ph__cols">
+                            <div class="ph__field ph__field--full">
+                                <span class="ph__label" id="dcLbl">Decimal places</span>
+                                <input type="hidden" id="decs" value="4">
+                                <div class="ph__sel" id="dc_dd">
+                                    <button type="button" class="ph__selBtn" id="dc_btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="dcLbl dc_val"><span id="dc_val">4</span><span class="ph__caret" aria-hidden="true"></span></button>
+                                    <ul class="ph__selList" id="dc_list" role="listbox" aria-labelledby="dcLbl" hidden>
+                                        <li role="option" tabindex="-1" data-v="4" aria-selected="true">4</li>
+                                        <li role="option" tabindex="-1" data-v="2" aria-selected="false">2</li>
+                                        <li role="option" tabindex="-1" data-v="6" aria-selected="false">6</li>
+                                        <li role="option" tabindex="-1" data-v="8" aria-selected="false">8</li>
+                                        <li role="option" tabindex="-1" data-v="10" aria-selected="false">10</li>
+                                    </ul>
                                 </div>
                             </div>
-
-                            <div class="field">
-                                <label for="car1_tank">Fuel tank capacity (L) <span
-                                        class="hint">(optional)</span></label>
-                                <input id="car1_tank" type="number" inputmode="decimal" placeholder="e.g. 60" />
-                            </div>
-                        </div>
-
-                        <!-- EV -->
-                        <div id="car1_blockEV" class="dyn-block is-hidden">
-                            <div class="field">
-                                <label for="car1_kwhPer100">Consumption (kWh / 100 km)</label>
-                                <input id="car1_kwhPer100" type="number" inputmode="decimal" placeholder="e.g. 18" />
-                            </div>
-
-                            <div class="field">
-                                <label for="car1_kwhPrice">Electricity price (<span data-cur>UAH</span> / kWh)</label>
-                                <input id="car1_kwhPrice" type="number" inputmode="decimal" placeholder="e.g. 6" />
-                            </div>
-
-                            <div class="field">
-                                <label for="car1_chargeLoss">Charging losses (%) <span
-                                        class="hint">(optional)</span></label>
-                                <input id="car1_chargeLoss" type="number" inputmode="decimal" placeholder="e.g. 10" />
-                            </div>
-
-                            <div class="field">
-                                <label for="car1_battery">Battery capacity (kWh) <span
-                                        class="hint">(optional)</span></label>
-                                <input id="car1_battery" type="number" inputmode="decimal" placeholder="e.g. 60" />
-                            </div>
-                        </div>
-
-                        <!-- HYBRID EXTRA -->
-                        <div id="car1_blockHybridExtra" class="dyn-block is-hidden">
-                            <div class="field">
-                                <label for="car1_evShare">Electric driving share (%)</label>
-                                <input id="car1_evShare" type="number" inputmode="decimal" placeholder="e.g. 40" />
-                                <span class="hint">0–100. Example: 40% means 40% of the distance on electricity, the
-                                    rest on fuel.</span>
-                            </div>
-                        </div>
-
-                    <div class="car-actions">
-                        <button id="calculate" class="pill primary" type="button" data-fuel-action="calc">Calculate</button>
-                    </div>
-                    </section>
-
-                        <!-- ADD CAR 2 -->
-                        <div class="add-car-row">
-                            <button id="car2_toggle" class="pill add-car" type="button" aria-expanded="false" aria-controls="car2_wrapper"
-                                data-label-add="Add Car 2" data-label-remove="Remove Car 2">Add Car 2</button>
-                        </div>
-
-                    <!-- CAR 2 -->
-                    <section id="car2_wrapper" class="car-card" style="display:none;">
-                        <div class="car-head cc-title"><h2 class="cc-h2">Car 2</h2><span class="cc-badge" id="car2_badge"></span></div>
-
-                        <div class="field">
-                            <label for="car2_type">Powertrain</label>
-                            <select id="car2_type">
-                                <option value="ice">Gasoline / Diesel</option>
-                                <option value="hybrid">Hybrid</option>
-                                <option value="ev">Electric (EV)</option>
-                            </select>
-                        </div>
-
-                        <!-- ICE -->
-                        <div id="car2_blockICE" class="dyn-block">
-                            <div class="field">
-                                <label for="car2_consumption">Average consumption</label>
-                                <div class="input-unit">
-                                    <input id="car2_consumption" type="number" inputmode="decimal" placeholder="e.g. 8.5" />
-                                    <select id="car2_consUnit" aria-label="Consumption units"></select>
+                            <div class="ph__field ph__field--full" id="gFld">
+                                <span class="ph__label" id="ggLbl">Gravitational acceleration g</span>
+                                <input type="hidden" id="gval" value="9.8">
+                                <div class="ph__sel" id="gg_dd">
+                                    <button type="button" class="ph__selBtn" id="gg_btn" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="ggLbl gg_val"><span id="gg_val">9.8 m/s²</span><span class="ph__caret" aria-hidden="true"></span></button>
+                                    <ul class="ph__selList" id="gg_list" role="listbox" aria-labelledby="ggLbl" hidden>
+                                        <li role="option" tabindex="-1" data-v="9.8" aria-selected="true">9.8 m/s²</li>
+                                        <li role="option" tabindex="-1" data-v="9.81" aria-selected="false">9.81 m/s²</li>
+                                        <li role="option" tabindex="-1" data-v="10" aria-selected="false">10 m/s² (school)</li>
+                                    </ul>
                                 </div>
                             </div>
+                            </div>
+                            <div class="ph__hint ph__mt12" id="gHint">The value of g is used wherever weight or free fall is involved.</div>
+                        </details>
 
-                            <div class="field">
-                                <label for="car2_fuelType">Fuel type</label>
-                                <select id="car2_fuelType"><option value="">Custom price</option></select>
-                                <div class="fuel-price-note">Approximate prices as of October 2026 — check at the station.</div>
-                            </div>
-                            <div class="field">
-                                <label for="car2_fuelPrice">Fuel price</label>
-                                <div class="input-unit">
-                                    <input id="car2_fuelPrice" type="number" inputmode="decimal" placeholder="e.g. 55" />
-                                    <select id="car2_priceUnit" aria-label="Price units"></select>
-                                </div>
-                            </div>
-
-                            <div class="field">
-                                <label for="car2_tank">Fuel tank capacity (L) <span
-                                        class="hint">(optional)</span></label>
-                                <input id="car2_tank" type="number" inputmode="decimal" placeholder="e.g. 60" />
-                            </div>
+                        <div class="ph__actions ph__mt12">
+                            <button class="ph__btn ph__btn--primary" id="calcBtn" type="button"><svg class="ph__btnIc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><rect x="8" y="6" width="8" height="3"/><path d="M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01M16 17h.01"/></svg>Calculate</button>
                         </div>
-
-                        <!-- EV -->
-                        <div id="car2_blockEV" class="dyn-block is-hidden">
-                            <div class="field">
-                                <label for="car2_kwhPer100">Consumption (kWh / 100 km)</label>
-                                <input id="car2_kwhPer100" type="number" inputmode="decimal" placeholder="e.g. 18" />
-                            </div>
-
-                            <div class="field">
-                                <label for="car2_kwhPrice">Electricity price (<span data-cur>UAH</span> / kWh)</label>
-                                <input id="car2_kwhPrice" type="number" inputmode="decimal" placeholder="e.g. 6" />
-                            </div>
-
-                            <div class="field">
-                                <label for="car2_chargeLoss">Charging losses (%) <span
-                                        class="hint">(optional)</span></label>
-                                <input id="car2_chargeLoss" type="number" inputmode="decimal" placeholder="e.g. 10" />
-                            </div>
-
-                            <div class="field">
-                                <label for="car2_battery">Battery capacity (kWh) <span
-                                        class="hint">(optional)</span></label>
-                                <input id="car2_battery" type="number" inputmode="decimal" placeholder="e.g. 60" />
-                            </div>
-                        </div>
-
-                        <!-- HYBRID EXTRA -->
-                        <div id="car2_blockHybridExtra" class="dyn-block is-hidden">
-                            <div class="field">
-                                <label for="car2_evShare">Electric driving share (%)</label>
-                                <input id="car2_evShare" type="number" inputmode="decimal" placeholder="e.g. 30" />
-                                <span class="hint">0–100</span>
-                            </div>
-                        </div>
-
-                    <div class="car-actions">
-                        <button class="pill primary" type="button" data-fuel-action="calc">Calculate</button>
-                    </div>
-                    </section>
+                        <div class="ph__toast" id="toast" role="status" aria-live="polite"></div>
                     </div>
 
-                    <!-- RESULTS: a separate block per car, the comparison in its own block below -->
-                    <div class="fuel-results">
-                        <section class="res-panel" id="res_car1">
-                            <h2 class="res-title" id="res_car1_title">Result · Car 1</h2>
-                            <p class="results-hint" id="results_hint">Enter the distance and the car details — the result will appear here.</p>
-                            <div id="car1_result" class="result"></div>
-                        <div class="res-actions">
-                            <button class="pill" type="button" data-fuel-action="clear" data-fuel-scope="car1">Reset</button>
-                            <button class="pill" type="button" data-fuel-copy="car1">Copy result</button>
+                    <!-- RIGHT -->
+                    <div class="ph__card">
+                        <div class="ph__sectionTitle">
+                            <h2 class="ph__h2">Result</h2>
+                            <span class="ph__badge">CalcCore</span>
                         </div>
-                        </section>
-
-                        <section class="res-panel" id="res_car2" style="display:none;">
-                            <h2 class="res-title" id="res_car2_title">Result · Car 2</h2>
-                            <div id="car2_result" class="result"></div>
-                        <div class="res-actions">
-                            <button class="pill" type="button" data-fuel-action="clear" data-fuel-scope="car2">Reset</button>
-                            <button class="pill" type="button" data-fuel-copy="car2">Copy result</button>
-                        </div>
-                        </section>
-
-                        <section class="res-panel compare-panel" id="compare_panel" style="display:none;">
-                            <div id="compare_result" class="compare"></div>
-                        <div class="res-actions">
-                            <button class="pill" type="button" data-fuel-action="clear" data-fuel-scope="all">Reset</button>
-                            <button class="pill" type="button" data-fuel-copy="compare">Copy result</button>
-                        </div>
-                        </section>
-
-                        <div class="share-row">
-                            <div id="share_status" class="share-status"></div>
+                        <div class="ph__result" id="result">Enter the amounts: the result will appear here.</div>
+                        <div class="ph__actions ph__mt12">
+                            <button class="ph__btn ph__btn--primary" id="shareBtn" type="button"><svg class="ph__btnIc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Share link</button>
+                            <button class="ph__btn" id="exampleBtn" type="button"><svg class="ph__btnIc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 3v4M17 5h4"/></svg>Example</button>
+                            <button class="ph__btn ph__btn--primary" id="resetBtn" type="button"><svg class="ph__btnIc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Reset</button>
+                            <button class="ph__btn ph__btn--primary" id="copyBtn" type="button"><svg class="ph__btnIc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copy result</button>
                         </div>
                     </div>
                 </div>
-
-
             </div>
         </section>
+
+        <section class="cc-related">
+            <h2>You may also find useful</h2>
+            <div class="cc-related-grid">
+                <a class="cc-related-card" href="/en/auto/car-ownership-cost-calculator"><svg class="cc-related-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h-2v-6l2-5h9l4 5h1a2 2 0 0 1 2 2v4h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/><path d="M3 11h15"/></svg><b>Car Ownership Cost</b><span>What a car really costs, EV vs ICE, compare 2–3 cars.</span><em class="cc-related-open">Open<svg class="cc-related-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></em></a>
+                <a class="cc-related-card" href="/en/auto/ev-charge-calculator"><svg class="cc-related-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><b>EV Charging Cost Calculator</b><span>What it costs to charge an EV at home and at a station.</span><em class="cc-related-open">Open<svg class="cc-related-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></em></a>
+                <a class="cc-related-card" href="/en/auto/ev-range-calculator"><svg class="cc-related-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 11v3M11 11v3"/></svg><b>EV Range Calculator</b><span>How far an EV goes on one charge.</span><em class="cc-related-open">Open<svg class="cc-related-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></em></a>
+            </div>
+        </section>
+
+        <div class="cc-two">
+            <section class="cc-seo">
+                <h2>What the fuel cost calculator does</h2>
+                <p>The calculator has four tabs. <b>“Trip”</b> works out the route cost with your consumption and fuel price, a round trip, the cost per person, tolls and parking, plus the range and cost of a full tank. <b>“Comparison”</b> compares 2–3 cars on one route and per year. <b>“Budget”</b> shows how far your money goes. <b>“Actual consumption”</b> works out your real mpg or L/100 km from a full tank.</p>
+
+                <h2>How the trip cost is worked out</h2>
+                <p>In US units the fuel needed is the distance divided by mpg, and the cost is that times the price per gallon: 300 miles at 31 mpg take about 9.68 gallons, which at $3.40 is $32.90, or about $0.11 per mile. With $8 of tolls it is $40.90, or $20.45 each for two people. Tolls are entered one way and doubled for a round trip. In metric units the fuel is distance × L/100 km / 100.</p>
+
+                <h2>Electric cars and plug-in hybrids</h2>
+                <p>For an EV the calculator divides the distance by mi/kWh (or multiplies it by kWh/100 km) and adds charging losses: more energy is drawn from the socket than reaches the battery, usually 10–15% more. For a plug-in hybrid enter the share of driving on electricity: the rest of the distance is driven on fuel.</p>
+
+                <h2>Comparing 2–3 cars</h2>
+                <p>On the “Comparison” tab the route and yearly distance are shared, while each car has its own type, consumption and prices. The cards show which car is the cheapest per trip, and the table and bars show the cost per 100 miles, per month and per year. For example, over 12,000 miles a year a 31 mpg petrol car spends about $1,316 on fuel and an EV at 3.6 mi/kWh and $0.17 per kWh about $623. The full cost with depreciation and insurance is worked out by the car ownership cost calculator.</p>
+
+                <h2>Fuel budget</h2>
+                <p>The “Budget” tab divides the amount by the cost of 100 miles: $100 at 31 mpg and $3.40 a gallon covers about 912 miles. If you enter the distance of one trip, for example 15 miles to work, the calculator shows how many such trips it covers.</p>
+
+                <h2>Actual consumption from a full tank</h2>
+                <p>The trip computer often understates consumption. The most accurate way is two full fills: fill the tank to full, reset the trip meter, and at the next stop fill to full again. The miles driven divided by the gallons you put in are your real mpg: 360 miles on 11.2 gallons is 32.1 mpg. The calculator also shows L/100 km and km/L.</p>
+
+                <h2>Units and currencies</h2>
+                <p>Enter the distance in miles or kilometres, consumption in mpg (US or UK gallons), L/100 km or km/L, the price per gallon or litre, and EV consumption in mi/kWh or kWh/100 km. There are 16 currencies: dollar, euro, pound, yen, rupee, hryvnia, zloty, Czech, Danish and Swedish krone/krona, forint, leu, franc, Canadian and Australian dollars and lira. When you switch the currency, the amounts you entered are converted at the NBU rate.</p>
+
+                <h2>Sources, rights and contact</h2>
+                <p>Exchange rates come from the open data of the <a href="https://bank.gov.ua/en/markets/exchangerates" target="_blank" rel="noopener noreferrer">National Bank of Ukraine</a> and are refreshed at most once every six hours. Unit conversions are exact: 1 mile = 1.609344 km, 1 US gallon = 3.785411784 L, 1 UK gallon = 4.54609 L. The site is not affiliated with or endorsed by the NBU. If you are a rights holder with a concern, write to us on the <a href="/en/contacts">Contacts</a> page.</p>
+
+                <h2>Limits</h2>
+                <p>Real consumption depends on speed, traffic, weather, load and air conditioning, so the result is an estimate. The calculator does not count tyre wear, oil or repairs: those are in the car ownership cost calculator.</p>
+                <p class="ph-mini">For a more accurate trip cost, use your real consumption from two full fills on the “Actual consumption” tab instead of the official figure.</p>
+            </section>
+
+            <section class="cc-faq">
+                <h2><svg class="cc-faq-ico" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1-1.5 2.6 2.6 0 1 0-3-4"/></svg><span>FAQ</span></h2>
+
+                <details class="cc-faq-item" open>
+                    <summary><h3>How much does 100 miles cost on gasoline?</h3></summary>
+                    <p>100 divided by your mpg, times the price per gallon. For example, at 31 mpg and $3.40 a gallon 100 miles cost about $10.97, or about $0.11 per mile.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How much does 1 mile cost in an electric car?</h3></summary>
+                    <p>If an EV does 3.6 miles per kWh, electricity costs $0.17 per kWh and charging losses are 10%, one mile costs about $0.05.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>What is cheaper — an EV or a gasoline car?</h3></summary>
+                    <p>On fuel an EV is usually several times cheaper, especially with home charging. Compare your cars on the “Comparison” tab, and the full cost with depreciation in the car ownership cost calculator.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How do I calculate trip expenses?</h3></summary>
+                    <p>Enter the route distance, fuel or electricity consumption and price. The calculator shows the total cost, the cost per mile and per 100 miles, how much fuel you need and how far a full tank goes.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How do I calculate a round trip?</h3></summary>
+                    <p>Turn on the “Round trip” switch: the calculator doubles the distance and tolls and works out the fuel and cost for the whole journey.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How much does a trip cost per person?</h3></summary>
+                    <p>Open the “Passengers, tolls, tank” block and enter the number of people: the calculator splits the cost, tolls and parking included, equally.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>Can I compare several cars?</h3></summary>
+                    <p>Yes, on the “Comparison” tab — up to three cars of any type: petrol, diesel, LPG, hybrid, plug-in hybrid or electric. The calculator shows which is cheaper per trip, month and year.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How far will my fuel budget take me?</h3></summary>
+                    <p>Enter the amount on the “Budget” tab with your consumption and fuel price: the calculator shows the distance and fuel, and if you enter a trip distance, how many such trips it covers.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How do I work out my real fuel consumption?</h3></summary>
+                    <p>Fill the tank to full, reset the trip meter, and at the next stop fill to full again. Enter how much you put in and how far you drove on the “Actual consumption” tab: the calculator shows mpg, L/100 km and km/L.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>Can I use kilometres, litres and L/100 km?</h3></summary>
+                    <p>Yes. The distance can be in miles or kilometres, consumption in mpg (US or UK), L/100 km or km/L, and the price per gallon or litre. The conversions are exact: 1 mile = 1.609344 km, a US gallon = 3.785 L, a UK gallon = 4.546 L.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>How do I include tolls and parking?</h3></summary>
+                    <p>Open the “Passengers, tolls, tank” block: tolls are entered one way and doubled for a round trip, parking and other costs for the whole trip.</p>
+                </details>
+
+                <details class="cc-faq-item">
+                    <summary><h3>Can I calculate in another currency?</h3></summary>
+                    <p>Yes, there are 16 currencies. When you switch, the amounts you entered are converted at the NBU rate and all results are shown in the selected currency.</p>
+                </details>
+            </section>
+        </div>
     </main>
 
-    <section class="cc-related">
-        <h2>You may also need</h2>
-        <div class="cc-related-grid">
-            <a class="cc-related-card" href="/en/auto/tco-calculator"><svg class="cc-related-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 7h14"/><path d="m5 7-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/></svg><b>TCO Calculator (EV vs ICE)</b><span>Total cost of ownership: electric car versus gasoline.</span><em class="cc-related-open">Open<svg class="cc-related-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></em></a>
-            <a class="cc-related-card" href="/en/auto/ev-charge-calculator"><svg class="cc-related-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><b>EV Charging Cost Calculator</b><span>How much it costs to charge an electric car at home or on the road.</span><em class="cc-related-open">Open<svg class="cc-related-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></em></a>
-            <a class="cc-related-card" href="/en/auto/ev-range-calculator"><svg class="cc-related-ico" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="16" height="9" rx="2"/><path d="M21 11v3M7 11v3M11 11v3"/></svg><b>EV Range Calculator</b><span>How many kilometres an electric car covers on one charge.</span><em class="cc-related-open">Open<svg class="cc-related-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></em></a>
-        </div>
-    </section>
-
-    <div class="cc-two">
-        <section class="cc-seo">
-            <h2>Fuel and electricity cost calculator for cars</h2>
-
-            <h3>What you can calculate</h3>
-            <p>
-                Our online <strong>fuel cost calculator</strong> helps you estimate trip cost for gasoline, diesel, hybrid
-                and electric cars. You can see the cost per 1 km, per 100 km, or for the entire route based on fuel price,
-                consumption, electricity price and charging losses.
-            </p>
-            <p>
-                The calculator can also price a <strong>round trip</strong>, split the cost between passengers, add
-                <strong>tolls and parking</strong> and show <strong>how many kilometres your fuel budget will cover</strong>.
-                Approximate prices for gasoline A-95 and A-92, diesel and LPG are provided and can be edited by hand.
-            </p>
-
-            <h3>Units and currencies</h3>
-            <p>
-                Enter the distance in <strong>kilometres, miles or nautical miles</strong>, fuel consumption in L/100 km,
-                L/100 mi, km/L or <strong>mpg</strong> (US and UK), and the fuel price per litre or
-                <strong>per gallon</strong>. The calculator converts everything to one system of units and shows the
-                result in hryvnias.
-            </p>
-            <p>
-                Visitors from abroad can <strong>choose a currency</strong>: USD, EUR, GBP, CHF, PLN, CZK, HUF, RON, CAD, AUD
-                and TRY. Amounts you have entered and the approximate fuel prices are converted at the NBU rate, and all
-                results are shown in the selected currency.
-            </p>
-
-            <h3>Comparing two cars</h3>
-            <p>
-                With this tool you can easily compare two cars — for example diesel vs hybrid, or EV vs gasoline.
-                It shows which car is cheaper to run and how much money you can save per year.
-            </p>
-            <p>
-                If you’re considering buying a car from Germany or Europe, this calculator helps you understand real
-                running costs across powertrains, especially when comparing EVs, hybrids and classic ICE vehicles.
-            </p>
-
-            <h3>What it is for</h3>
-            <p>
-                Use it for trip planning, budget estimation, choosing a car before purchase, and analyzing yearly fuel or
-                electricity expenses. This free calculator helps you optimize your budget, reduce running costs and choose
-                the most cost-effective vehicle for daily commuting or long trips.
-            </p>
-        </section>
-
-        <section class="cc-faq">
-            <h2><svg class="cc-faq-ico" width="20" height="20" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 17v.01"/><path d="M12 13.5a1.5 1.5 0 0 1 1-1.5 2.6 2.6 0 1 0-3-4"/></svg><span>FAQ about car running costs</span></h2>
-
-            <details class="cc-faq-item" open>
-                <summary><h3>How much does 100 km cost on gasoline?</h3></summary>
-                <p>It depends on fuel consumption and price per liter. For example, 8 L/100 km at 55 UAH/L costs 440 UAH per
-                    100 km.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>How much does 1 km cost in an electric car?</h3></summary>
-                <p>If an EV uses 18 kWh per 100 km and electricity costs 6 UAH per kWh, then 1 km costs about 1.08 UAH
-                    (before losses).</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>What’s cheaper — an EV or a gasoline car?</h3></summary>
-                <p>In most cases an EV is cheaper to run, especially with frequent driving and home charging. This
-                    calculator helps compare EV, hybrid and ICE precisely.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>How do I calculate trip expenses?</h3></summary>
-                <p>Enter trip distance, fuel or electricity consumption and price. The calculator shows total cost, cost per
-                    1 km and per 100 km.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>Can I compare two cars?</h3></summary>
-                <p>Yes. Click “Add Car 2” and compare any two cars — diesel vs hybrid or EV vs gasoline — to see which is cheaper to operate.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>How do I calculate a round trip?</h3></summary>
-                <p>Turn on the “Round trip” switch: the calculator doubles the route distance and calculates fuel and cost for the whole journey.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>How much does a trip cost per person?</h3></summary>
-                <p>Enter the number of people in the car: the calculator splits the trip cost equally and shows the amount per passenger.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>How far will my fuel budget take me?</h3></summary>
-                <p>Enter an amount in the “Fuel budget” field: the calculator shows how many kilometres and litres you can cover with that money at your consumption and fuel price.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>Can I enter the distance in miles?</h3></summary>
-                <p>Yes. Choose “miles” or “nmi” (nautical miles) next to the distance field: the calculator converts them to kilometres (1 mile ≈ 1.609 km, 1 nautical mile = 1.852 km) and shows the cost per 1 km and per 1 mile. Fuel consumption can be entered in L/100 km, L/100 mi, km/L or mpg.</p>
-            </details>
-
-
-            <details class="cc-faq-item">
-                <summary><h3>Can I enter the fuel price per gallon?</h3></summary>
-                <p>Yes. Next to the price field choose “UAH / US gal” or “UAH / UK gal”: the calculator converts the price to litres (1 US gallon ≈ 3.785 L, 1 UK gallon ≈ 4.546 L) and shows the result in hryvnias.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>How do I include tolls and parking?</h3></summary>
-                <p>Open the “Costs and budget” block and enter the tolls (one way — doubled for a round trip) and parking for the whole trip: these amounts are added to the fuel cost in the total result.</p>
-            </details>
-
-            <details class="cc-faq-item">
-                <summary><h3>Can I calculate in another currency?</h3></summary>
-                <p>Yes. Choose a currency at the top of the calculator: USD, EUR, GBP, CHF, PLN, CZK, HUF, RON, CAD, AUD or TRY. Amounts you've entered and the approximate fuel prices are converted at the NBU rate, and all results are shown in the selected currency.</p>
-            </details>
-        </section>
-    </div>
-
     <div id="footer"></div>
-
     <script src="/js/layout.js?v=20261130s5"></script>
 </body>
 

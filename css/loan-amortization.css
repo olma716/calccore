@@ -1208,3 +1208,23 @@
 .lan__chips .lan__chip:hover svg { transform: rotate(-8deg) scale(1.1); }
 @media (prefers-reduced-motion: reduce) { .lan__chips .lan__chip::after, .lan__chips .lan__chip svg { transition: none; } }
 /* <<< анімація плиток режимів */
+
+/* швидкий вибір терміну стоїть під полем «Термін», у його колонці */
+.lan__field .lan__qrow--term {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.lan__field .lan__qrow--term .lan__qchip {
+    min-width: 0;
+    padding: 0;
+}
+
+/* вузькі екрани: три в ряд */
+@media (max-width: 760px) {
+    .lan__field .lan__qrow--term {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

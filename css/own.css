@@ -1,0 +1,34 @@
+/* own.css — калькулятор вартості володіння авто: смуга витрат за статтями, легенда, частки в таблиці, картки порівняння з переможцем, графік накопиченої вартості */
+.own__stack { display: flex; height: 16px; margin-top: 14px; border-radius: 8px; overflow: hidden; background: #e3e9f6; }
+.own__stack span { display: block; height: 100%; min-width: 2px; }
+.own__lg { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; color: #33446b; font-size: 13px; line-height: 1.35; }
+.own__lg span { display: inline-flex; align-items: center; gap: 6px; }
+.own__lg i { display: inline-block; flex: 0 0 auto; width: 10px; height: 10px; border-radius: 3px; }
+
+.own__bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.own__track { display: block; flex: 1 1 70px; min-width: 50px; height: 8px; border-radius: 4px; background: #e3e9f6; overflow: hidden; }
+.own__track i { display: block; height: 100%; border-radius: 4px; background: linear-gradient(90deg, #6a80b8, #283b69); }
+.own__bar span { flex: 0 0 auto; min-width: 44px; color: #1f2f55; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; }
+
+.own__cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+.own__card { position: relative; min-width: 0; padding: 12px 12px 12px 14px; border: 1.5px solid #cfd9ee; border-radius: 14px; background: #f6f8fd; }
+.own__card::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 3px 3px 0; background: var(--own-c, #41537f); }
+.own__card--win { border-color: #1d9e75; background: #effaf5; box-shadow: 0 0 0 1px #1d9e75 inset; }
+.own__cardName { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #33446b; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.own__cardName i { display: none; }
+.own__win { padding: 2px 8px; border-radius: 999px; background: #1d9e75; color: #fff; font-size: 11px; font-style: normal; font-weight: 700; }
+.own__cardSum { display: block; margin-top: 6px; color: #1f2f55; font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.own__cardSub { margin-top: 4px; color: #5b6b8c; font-size: 13px; line-height: 1.45; }
+.own__cardDiff { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: #fdeee8; color: #993c1d; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+.own__chart { display: block; width: 100%; height: auto; margin-top: 10px; }
+
+/* прапорці валют у випадному списку рушія (option з data-flag) */
+.ph .ph__uselList li:has(.ph__uselFlag) { justify-content: flex-start; gap: 10px; }
+.ph__uselFlag { display: inline-block; flex: 0 0 auto; width: 20px; height: 14px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(31, 47, 85, .18); object-fit: cover; vertical-align: -2px; }
+.ph__uselBtn > span:first-child:has(.ph__uselFlag) { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.ph .ph__uselList:has(.ph__uselFlag) { overflow-x: hidden; }
+.ph .ph__uselList li:has(.ph__uselFlag) { white-space: normal; line-height: 1.3; }
+.ph__uselBtn > span:first-child:has(.ph__uselFlag) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.own__curNote:empty { display: none; }
+.own__curNote { margin-top: 6px; }

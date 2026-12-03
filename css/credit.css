@@ -1212,3 +1212,24 @@
 .crd__chips .crd__chip:hover svg { transform: rotate(-8deg) scale(1.1); }
 @media (prefers-reduced-motion: reduce) { .crd__chips .crd__chip::after, .crd__chips .crd__chip svg { transition: none; } }
 /* <<< анімація плиток режимів */
+
+/* кнопки швидкого вибору стоять під полем, якого стосуються, у його колонці */
+.crd__field .crd__qrow--field {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.crd__field .crd__qrow--field .crd__qchip {
+    min-width: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* вузькі екрани: менше в ряд */
+@media (max-width: 760px) {
+    .crd__field .crd__qrow--field {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

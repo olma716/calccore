@@ -37,7 +37,7 @@
     ]],
     ["time", "Час", "Time", [
       ["ns", "Наносекунда (нс)", "Nanosecond (ns)", 1e-9, "si"], ["us", "Мікросекунда (мкс)", "Microsecond (µs)", 1e-6, "si"], ["msec", "Мілісекунда (мс)", "Millisecond (ms)", 1e-3, "si"], ["s", "Секунда (с)", "Second (s)", 1, "si"], ["min", "Хвилина (хв)", "Minute (min)", 60, "ot"], ["h", "Година (год)", "Hour (h)", 3600, "ot"], ["d", "Доба (день)", "Day (d)", 86400, "ot"], ["wk", "Тиждень", "Week", 604800, "ot"],
-      ["mo", "Місяць (середній, 30,4375 діб)", "Month (average, 30.4375 days)", 31557600 / 12, "ot", true], ["yr", "Рік (юліанський, 365,25 діб)", "Year (Julian, 365.25 days)", 31557600, "ot"]
+      ["mo", "Місяць (середній, 30,4375 доби)", "Month (average, 30.4375 days)", 31557600 / 12, "ot", true, "міс.", "mo"], ["yr", "Рік (365,25 доби)", "Year (365.25 days)", 31557600, "ot", false, "р.", "yr"]
     ]],
     ["pressure", "Тиск", "Pressure", [
       ["pa", "Паскаль (Па)", "Pascal (Pa)", 1, "si"], ["hpa", "Гектопаскаль (гПа)", "Hectopascal (hPa)", 100, "si"], ["kpa", "Кілопаскаль (кПа)", "Kilopascal (kPa)", 1000, "si"], ["mpa", "Мегапаскаль (МПа)", "Megapascal (MPa)", 1e6, "si"], ["bar", "Бар (bar)", "Bar (bar)", 1e5, "si"], ["mbar", "Мілібар (mbar)", "Millibar (mbar)", 100, "si"], ["atm", "Атмосфера (atm)", "Atmosphere (atm)", 101325, "ot"],
@@ -59,7 +59,7 @@
       ["kbit", "Кілобіт (кбіт)", "Kilobit (kbit)", 125, "si"], ["mbit", "Мегабіт (Мбіт)", "Megabit (Mbit)", 125000, "si"], ["gbit", "Гігабіт (Гбіт)", "Gigabit (Gbit)", 125000000, "si"]
     ]]
   ];
-  const CATS = RAW.map(([id, uk, en, units]) => ({ id, label: L(uk, en), units: units.map(([uid, ul, ue, f, g, ap]) => ({ id: uid, label: L(ul, ue), f, g, ap: !!ap })) }));
+  const CATS = RAW.map(([id, uk, en, units]) => ({ id, label: L(uk, en), units: units.map(([uid, ul, ue, f, g, ap, su, se]) => ({ id: uid, label: L(ul, ue), f, g, ap: !!ap, sym: su ? L(su, se) : "" })) }));
   const cat = (id) => CATS.find((c) => c.id === id) || null;
   const unit = (cid, uid) => { const c = cat(cid); return c ? c.units.find((u) => u.id === uid) || null : null; };
   // температура: через кельвін

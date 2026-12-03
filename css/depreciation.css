@@ -1291,3 +1291,24 @@
 .dpr__types .dpr__type.is-active::after { content: ""; position: absolute; inset: 0; top: 0; right: 0; width: auto; height: auto; border-radius: 0; background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, .55) 50%, transparent 70%); box-shadow: none; }
 @media (prefers-reduced-motion: reduce) { .dpr__types .dpr__type::after { transition: none; } }
 /* <<< анімація плиток режимів */
+
+/* кнопки швидкого вибору стоять під полем, якого стосуються, у його колонці */
+.dpr__field .dpr__qrow--field {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.dpr__field .dpr__qrow--field .dpr__qchip {
+    min-width: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* вузькі екрани: менше в ряд */
+@media (max-width: 760px) {
+    .dpr__field .dpr__qrow--field {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

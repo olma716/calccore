@@ -434,14 +434,16 @@
     const SEARCH_MIN = 12; // для довгих списків (понад 12 пунктів) зверху з'являється поле пошуку
     const norm = (s) => String(s || "").toLowerCase().replace(/[’ʼ`]/g, "'").replace(/[_/]+/g, " ").trim();
     const sync = () => {
-      const opts = Array.from(sel.options), li = (o) => '<li role="option" tabindex="-1" data-v="' + esc(o.value) + '" data-s="' + esc(norm(o.textContent + " " + o.value)) + '">' + esc(o.textContent) + "</li>";
+      // option з data-flag показується з прапорцем (/assets/flags/код.png)
+      const flag = (o) => (o && o.dataset && o.dataset.flag ? '<img class="ph__uselFlag" src="/assets/flags/' + esc(o.dataset.flag) + '.png" width="20" height="14" alt="">' : "");
+      const opts = Array.from(sel.options), li = (o) => '<li role="option" tabindex="-1" data-v="' + esc(o.value) + '" data-s="' + esc(norm(o.textContent + " " + o.value)) + '">' + flag(o) + esc(o.textContent) + "</li>";
       // optgroup показується заголовком групи (не вибирається)
       const body = Array.from(sel.children).map((n) => (n.tagName === "OPTGROUP" ? '<li class="ph__uselGroup" role="presentation">' + esc(n.label) + "</li>" + Array.from(n.children).map(li).join("") : li(n))).join("");
       const search = opts.length > SEARCH_MIN ? '<li class="ph__uselSearchRow" role="presentation"><input type="text" class="ph__uselSearch" autocomplete="off" spellcheck="false" placeholder="' + esc(L("Пошук…", "Search…")) + '" aria-label="' + esc(L("Пошук", "Search")) + '"></li>' : "";
       const html = search + body + (search ? '<li class="ph__uselNone" role="presentation" hidden>' + esc(L("Нічого не знайдено", "Nothing found")) + "</li>" : "");
       if (html !== wrap._sig) { wrap._sig = html; list.innerHTML = html; }
-      const cur = sel.selectedIndex, label = cur >= 0 && opts[cur] ? opts[cur].textContent : "";
-      if (txt.textContent !== label) txt.textContent = label;
+      const cur = sel.selectedIndex, label = cur >= 0 && opts[cur] ? opts[cur].textContent : "", lh = flag(opts[cur]) + esc(label);
+      if (txt._h !== lh) { txt._h = lh; txt.innerHTML = lh; }
       allItems().forEach((li, i) => { const on = String(i === cur); if (li.getAttribute("aria-selected") !== on) li.setAttribute("aria-selected", on); });
       if (wrap.hidden !== sel.hidden) wrap.hidden = sel.hidden;
     };

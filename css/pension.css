@@ -1412,3 +1412,24 @@
 .pen__modes .pen__mode.is-active { background: radial-gradient(circle at calc(100% - 14px) 14px, #fff 0 4px, rgba(255, 255, 255, .22) 4px 8px, rgba(255, 255, 255, 0) 8.6px), linear-gradient(180deg, rgba(255, 255, 255, 0.17) 0%, rgba(255, 255, 255, 0.07) 49%, rgba(255, 255, 255, 0) 50%), linear-gradient(135deg, #38497a 0%, #4f649a 55%, #6a80b8 100%); }
 @media (prefers-reduced-motion: reduce) { .pen__modes .pen__mode::after { transition: none; } }
 /* <<< анімація плиток режимів */
+
+/* кнопки швидкого вибору стоять під полем, якого стосуються, у його колонці */
+.pen__field .pen__qrow--field {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    margin-top: 2px;
+}
+
+.pen__field .pen__qrow--field .pen__qchip {
+    min-width: 0;
+    padding-left: 4px;
+    padding-right: 4px;
+}
+
+/* вузькі екрани: менше в ряд */
+@media (max-width: 760px) {
+    .pen__field .pen__qrow--field {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}

@@ -1,0 +1,22 @@
+/* fl.css — калькулятор пального на рушії: поле з одиницею в один рядок, перемикач «Туди й назад», смуги витрат за рік; картки порівняння — з own.css */
+.fl__iu { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.fl__iu > .ph__input { flex: 1 1 auto; min-width: 0; }
+.fl__iu > select.ph__unit,
+.fl__iu > .ph__usel { flex: 0 1 auto; width: auto; min-width: 104px; max-width: 58%; }
+.fl__iu > .ph__usel .ph__uselBtn { white-space: nowrap; }
+
+.fl__togs { margin-top: 12px; }
+.fl__curNote:empty { display: none; }
+.fl__curNote { margin-top: 6px; }
+
+.fl__bars { display: grid; gap: 8px; margin-top: 10px; }
+.fl__barRow { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: 10px; }
+.fl__barName { color: #33446b; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+.fl__barTrack { display: block; height: 12px; border-radius: 6px; background: #e3e9f6; overflow: hidden; }
+.fl__barTrack i { display: block; height: 100%; border-radius: 6px; }
+.fl__barVal { color: #1f2f55; font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+@media (max-width: 420px) {
+    .fl__barRow { grid-template-columns: minmax(0, 1fr) auto; }
+    .fl__barTrack { grid-column: 1 / -1; grid-row: 2; }
+}
