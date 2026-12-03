@@ -1,0 +1,62 @@
+/* el.css — калькулятор витрати електроенергії: картки приладів (назва зверху, під нею поля з підписами), поле з одиницею, смуги «старий / новий»; картки результату, смуга-стек і легенда — з own.css */
+.el__rows { display: grid; gap: 8px; }
+.el__row { display: grid; align-items: end; gap: 6px 8px; padding: 8px; border: 1px solid #e3e9f6; border-radius: 12px; }
+.el__f { display: flex; flex-direction: column; gap: 3px; min-width: 0; margin: 0; }
+.el__fl { overflow: hidden; color: #5b6b8c; font-size: 11px; font-weight: 700; line-height: 1.2; white-space: nowrap; text-overflow: ellipsis; }
+/* прилади: 1-й рядок — назва й «×», 2-й — потужність, одиниці, години, дні, штуки */
+.el__row--ap { grid-template-columns: minmax(0, .95fr) minmax(0, 1.25fr) minmax(0, .8fr) minmax(0, .8fr) minmax(0, .6fr) 34px; }
+.el__row--ap .el__in--n { grid-column: 1 / 6; grid-row: 1; }
+.el__row--ap .el__del { grid-column: 6; grid-row: 1; }
+/* зарядна станція: назва, потужність, штуки, «×» в один рядок */
+.el__row--bt { grid-template-columns: minmax(0, 1.6fr) minmax(0, .8fr) minmax(0, .5fr) 34px; }
+.el__in, .el__u { min-width: 0; width: 100%; }
+.el__in:disabled { background: #f1f3f8; color: #9aa5bd; cursor: not-allowed; }
+.ph__input.el__u { padding-left: 7px; padding-right: 0; font-size: 12px; cursor: pointer; }
+.el__del { width: 34px; height: 36px; border: 1px solid #d6dff1; border-radius: 10px; background: #fff; color: #5b6b8c; font: inherit; font-size: 18px; line-height: 1; cursor: pointer; }
+.el__del:hover:not(:disabled) { border-color: #c0392b; color: #c0392b; background: #fdf1ef; }
+.el__del:disabled { opacity: .35; cursor: default; }
+.el__add:disabled { opacity: .5; cursor: default; }
+/* «+ Додати прилад» і «Типовий прилад ▾» — список типових приладів ховається, поки його не відкрити */
+.el__addBar { position: relative; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.el__qk { position: static; }
+.ph .ph__btn.el__qkBtn { gap: 8px; background: #e4edfd; color: #1d3f8f; border: 1px solid #b5c9f0; box-shadow: 0 1px 2px rgba(29, 63, 143, .06), 0 3px 8px rgba(29, 63, 143, .10); }
+.ph .ph__btn.el__qkBtn:hover { background: #d7e4fc; border-color: #8fadea; }
+.ph .ph__btn.el__qkBtn[aria-expanded="true"] { background: #d7e4fc; border-color: #3b64c8; box-shadow: 0 0 0 3px rgba(59, 100, 200, .15); }
+.el__qkBtn svg { flex: 0 0 12px; transition: transform .15s ease; }
+.ph .el__qkBtn svg path { fill: none; stroke: currentColor; }
+.el__qkBtn[aria-expanded="true"] svg { transform: rotate(180deg); }
+.el__qkList { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; display: grid; width: max-content; min-width: 100%; max-width: 100%; max-height: 320px; overflow-y: auto; padding: 6px; border: 1px solid #d6dff1; border-radius: 12px; background: #fff; box-shadow: 0 10px 28px rgba(31, 47, 85, .18); }
+.el__qkList[hidden] { display: none; }
+.el__qkItem { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 7px 10px; border: 0; border-radius: 8px; background: none; color: #1f2f55; font: inherit; font-size: 14px; font-weight: 700; text-align: left; cursor: pointer; }
+.el__qkItem:hover, .el__qkItem:focus-visible { background: #eef2fb; outline: none; }
+.el__qkItem small { color: #5b6b8c; font-size: 12px; font-weight: 600; }
+.el__iu { display: flex; align-items: stretch; gap: 8px; min-width: 0; }
+.el__iu > .ph__input { flex: 1 1 auto; min-width: 0; }
+.el__iu > select.ph__unit, .el__iu > .ph__usel { flex: 0 1 auto; width: auto; min-width: 96px; max-width: 58%; }
+.el__curRow { grid-template-columns: auto minmax(0, 220px); }
+.el__bars { display: grid; gap: 8px; margin-top: 12px; }
+.el__bar { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 10px; font-size: 13px; }
+.el__barL { color: #33446b; font-weight: 700; }
+.el__barT { height: 12px; border-radius: 6px; background: #eef2f9; overflow: hidden; }
+.el__barT > i { display: block; height: 100%; border-radius: 6px; }
+.el__barV { color: #1f2f55; font-weight: 800; white-space: nowrap; }
+
+/* телефон: назва + «×»; потужність і одиниці; години, дні, штуки */
+@media (max-width: 640px) {
+    .el__row--ap { grid-template-columns: repeat(6, minmax(0, 1fr)) 34px; }
+    .el__row--ap .el__in--n { grid-column: 1 / 7; }
+    .el__row--ap .el__del { grid-column: 7; }
+    .el__row--ap .el__f--p { grid-column: 1 / 4; grid-row: 2; }
+    .el__row--ap .el__f--u { grid-column: 4 / 8; grid-row: 2; }
+    .el__row--ap .el__f--h { grid-column: 1 / 3; grid-row: 3; }
+    .el__row--ap .el__f--d { grid-column: 3 / 5; grid-row: 3; }
+    .el__row--ap .el__f--q { grid-column: 5 / 8; grid-row: 3; }
+    .el__row--bt { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 34px; }
+    .el__row--bt .el__in--n { grid-column: 1 / 3; }
+    .el__row--bt .el__del { grid-column: 3; grid-row: 1; }
+}
+/* компактний вибір валюти (прапорець + код) — як у кешбек-калькуляторі */
+.ph .ph__usel--cur { flex: 0 0 auto; width: auto; max-width: none; }
+.ph .ph__usel--cur .ph__uselBtn { min-width: 96px; }
+.ph .ph__usel--cur .ph__uselList { left: 0; right: auto; width: max-content; max-width: min(300px, 86vw); }
+.el__iu .ph__usel--cur .ph__uselList { left: auto; right: 0; }
